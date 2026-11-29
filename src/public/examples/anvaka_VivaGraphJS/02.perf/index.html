@@ -20,9 +20,14 @@
 <script>
   runSuite(function (graph) {
     // The performance suite makes an ngraph.graph, which is what VivaGraph
-    // draws: no need to convert it. Everything else is left at its default,
-    // so from 2,000 nodes up the layout runs on WebGPU where there is one.
-    Viva.render(graph);
+    // draws: no need to convert it. The background follows the light or dark
+    // setting of the visitor's system, and the look of the graph follows the
+    // background. Everything else is left at its default, so from 2,000 nodes
+    // up the layout runs on WebGPU where there is one.
+    var light = matchMedia('(prefers-color-scheme: light)');
+    var background = function () { return light.matches ? '#ffffff' : '#0e1624'; };
+    var viva = Viva.render(graph, { background: background() });
+    light.addEventListener('change', function () { viva.setBackground(background()); });
   });
 </script>
 </body>
