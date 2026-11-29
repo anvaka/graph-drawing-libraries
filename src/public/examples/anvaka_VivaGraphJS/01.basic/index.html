@@ -25,8 +25,10 @@
   graph.addLink(2, 4);
   graph.addLink(2, 5);
 
-  // one call runs the layout and draws the graph in the window
-  Viva.render(graph);
+  // one call runs the layout and draws the graph in the window. A light
+  // background gets dark links and names, a dark one gets light ones.
+  var light = matchMedia('(prefers-color-scheme: light)');
+  Viva.render(graph, { background: light.matches ? '#ffffff' : '#0e1624' });
 </script>
 </body>
 </html>
