@@ -33,7 +33,15 @@ runSuite(function (ngraph) {
       graph.newEdge(node1, node2);
   });
 
-  jQuery('#mynetwork').springy({ graph: graph });
+  var springy = jQuery('#mynetwork').springy({ graph: graph });
+
+  // where the nodes are now: the layout quality measurements ask for it
+  return function () {
+    return graph.nodes.map(function (node) {
+      var at = springy.layout.point(node).p;
+      return [node.id, at.x, at.y];
+    });
+  };
 });
 </script>
 </body>

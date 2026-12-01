@@ -33,6 +33,11 @@
 
     new ForceGraph(document.getElementById('graph'))
       .graphData({ nodes: nodes, links: links });
+
+    // where the nodes are now: the layout quality measurements ask for it
+    return function () {
+      return nodes.map(function (node) { return [node.id, node.x, node.y]; });
+    };
   });
 </script>
 </body>

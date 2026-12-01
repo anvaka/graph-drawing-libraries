@@ -14,6 +14,16 @@ const columns = [
     numeric: true,
     hint: 'The largest graph, nodes and links together, that the library drew in our measurements without freezing the tab'
   },
+  {
+    key: 'layoutError',
+    title: 'Distance error',
+    label: 'Distance error of its layouts',
+    unit: 'less is better',
+    numeric: true,
+    // The best layouts first
+    ascending: true,
+    hint: 'How far the distances in the layouts of the library are from the distances in the graph, on average over the graphs that we measured'
+  },
   { key: 'stars', title: 'Stars', numeric: true },
   { key: 'forks', title: 'Forks', numeric: true },
   { key: 'created', title: 'Created', date: true },
@@ -26,6 +36,7 @@ const monthFormat = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'sho
 const dayFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long' });
 const numberFormat = new Intl.NumberFormat('en');
 const compactFormat = new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 2 });
+const percentFormat = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 0 });
 // The meters of the "Largest graph" column are logarithmic: they start at
 // a thousand nodes and links, and are full at the largest graph of the measurements
 const METER_FROM = 1000;
@@ -80,7 +91,9 @@ function renderAll() {
     ),
     h('p', { className: 'note' },
       '"Largest graph" is how large a graph, nodes and links together, a library drew before it froze the tab: ',
-      h('a', { href: '#measurements' }, 'how we measured it'), '.'
+      h('a', { href: '#measurements' }, 'how we measured it'), '. ',
+      '"Distance error" is how far the distances in its layouts are from the distances in the graph: ',
+      h('a', { href: 'quality/' }, 'layout quality'), ' has the pictures.'
     ),
     h('div', { className: 'sort-picker' }, h('label', {}, 'Sort by ', picker), direction),
     h('div', { className: 'table-scroll' },
@@ -92,14 +105,16 @@ function renderAll() {
       ` without freezing the tab for ${measurement.frozenMs / 1000} seconds. `,
       `They were made in Chrome on a computer slowed down ${measurement.slowdown} times, with square grids of up to `,
       `${numberFormat.format(largestMeasured)} nodes and links and with graphs of the performance test: a plus is a library that never froze the tab. `,
-      'It is about the demos of this website, and says nothing about how good a layout is.'
+      'It is about the demos of this website, and says nothing about how good a layout is: ',
+      h('a', { href: 'quality/' }, 'layout quality'), ' is measured on its own.'
     ),
     h('p', { className: 'note' }, `GitHub statistics were collected on ${dayFormat.format(new Date(generated))}.`)
   );
 
   function sortBy(column) {
-    // Names read best A to Z, numbers and dates are more useful largest first
-    sort.descending = sort.key === column.key ? !sort.descending : Boolean(column.numeric || column.date);
+    // Names read best A to Z, numbers and dates are more useful largest first,
+    // unless a small number is the good one
+    sort.descending = sort.key === column.key ? !sort.descending : Boolean(column.numeric || column.date) && !column.ascending;
     sort.key = column.key;
     rememberSort();
     update();
@@ -161,6 +176,9 @@ function renderCell(library, column) {
   if (column.key === 'name') return libraryCell(library);
   if (value == null) return h('td', { className: column.numeric ? 'numeric' : '' }, '—');
   if (column.key === 'responsive') return responsiveCell(library);
+  if (column.key === 'layoutError') {
+    return h('td', { className: 'numeric', title: column.hint }, h('a', { href: 'quality/' }, percentFormat.format(value)));
+  }
   if (column.numeric) return h('td', { className: 'numeric' }, numberFormat.format(value));
   if (column.date) {
     const date = new Date(value);

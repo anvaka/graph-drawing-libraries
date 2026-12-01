@@ -36,6 +36,14 @@
     orb.render(function () {
       orb.recenter();
     });
+
+    // where the nodes are now: the layout quality measurements ask for it
+    return function () {
+      return orb.data.getNodes().map(function (node) {
+        var at = node.getCenter();
+        return [node.id, at.x, at.y];
+      });
+    };
   });
 </script>
 </body>

@@ -10,6 +10,8 @@
     "stats": "node scripts/fetch-stats.js",
     "screenshots": "npm run runsuite && node scripts/screenshots.js",
     "measure": "npm run runsuite && node scripts/measure.js",
+    "quality": "npm run runsuite && node scripts/quality.js",
+    "quality:offline": "node scripts/quality-offline.js",
     "test": "node --test"
   },
   "dependencies": {

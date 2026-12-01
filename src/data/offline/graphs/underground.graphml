@@ -1,0 +1,586 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <graph edgedefault="undirected">
+    <node id="Acton Town"/>
+    <node id="Aldgate"/>
+    <node id="Aldgate East"/>
+    <node id="Alperton"/>
+    <node id="Amersham"/>
+    <node id="Angel"/>
+    <node id="Archway"/>
+    <node id="Arnos Grove"/>
+    <node id="Arsenal"/>
+    <node id="Baker Street"/>
+    <node id="Balham"/>
+    <node id="Bank"/>
+    <node id="Barbican"/>
+    <node id="Barking"/>
+    <node id="Barkingside"/>
+    <node id="Barons Court"/>
+    <node id="Battersea Power Station"/>
+    <node id="Bayswater"/>
+    <node id="Becontree"/>
+    <node id="Belsize Park"/>
+    <node id="Bermondsey"/>
+    <node id="Bethnal Green"/>
+    <node id="Blackfriars"/>
+    <node id="Blackhorse Road"/>
+    <node id="Bond Street"/>
+    <node id="Borough"/>
+    <node id="Boston Manor"/>
+    <node id="Bounds Green"/>
+    <node id="Bow Road"/>
+    <node id="Brent Cross"/>
+    <node id="Brixton"/>
+    <node id="Bromley-By-Bow"/>
+    <node id="Buckhurst Hill"/>
+    <node id="Burnt Oak"/>
+    <node id="Caledonian Road"/>
+    <node id="Camden Town"/>
+    <node id="Canada Water"/>
+    <node id="Canary Wharf"/>
+    <node id="Canning Town"/>
+    <node id="Cannon Street"/>
+    <node id="Canons Park"/>
+    <node id="Chalfont &amp; Latimer"/>
+    <node id="Chalk Farm"/>
+    <node id="Chancery Lane"/>
+    <node id="Charing Cross"/>
+    <node id="Chesham"/>
+    <node id="Chigwell"/>
+    <node id="Chiswick Park"/>
+    <node id="Chorleywood"/>
+    <node id="Clapham Common"/>
+    <node id="Clapham North"/>
+    <node id="Clapham South"/>
+    <node id="Cockfosters"/>
+    <node id="Colindale"/>
+    <node id="Colliers Wood"/>
+    <node id="Covent Garden"/>
+    <node id="Croxley"/>
+    <node id="Dagenham East"/>
+    <node id="Dagenham Heathway"/>
+    <node id="Debden"/>
+    <node id="Dollis Hill"/>
+    <node id="Ealing Broadway"/>
+    <node id="Ealing Common"/>
+    <node id="Earl's Court"/>
+    <node id="East Acton"/>
+    <node id="East Finchley"/>
+    <node id="East Ham"/>
+    <node id="East Putney"/>
+    <node id="Eastcote"/>
+    <node id="Edgware"/>
+    <node id="Edgware Road"/>
+    <node id="Elephant &amp; Castle"/>
+    <node id="Elm Park"/>
+    <node id="Embankment"/>
+    <node id="Epping"/>
+    <node id="Euston"/>
+    <node id="Euston Square"/>
+    <node id="Fairlop"/>
+    <node id="Farringdon"/>
+    <node id="Finchley Central"/>
+    <node id="Finchley Road"/>
+    <node id="Finsbury Park"/>
+    <node id="Fulham Broadway"/>
+    <node id="Gants Hill"/>
+    <node id="Gloucester Road"/>
+    <node id="Golders Green"/>
+    <node id="Goldhawk Road"/>
+    <node id="Goodge Street"/>
+    <node id="Grange Hill"/>
+    <node id="Great Portland Street"/>
+    <node id="Green Park"/>
+    <node id="Greenford"/>
+    <node id="Gunnersbury"/>
+    <node id="Hainault"/>
+    <node id="Hammersmith"/>
+    <node id="Hampstead"/>
+    <node id="Hanger Lane"/>
+    <node id="Harlesden"/>
+    <node id="Harrow &amp; Wealdstone"/>
+    <node id="Harrow-on-the-Hill"/>
+    <node id="Hatton Cross"/>
+    <node id="Heathrow Terminal 4"/>
+    <node id="Heathrow Terminal 5"/>
+    <node id="Heathrow Terminals 2 &amp; 3"/>
+    <node id="Hendon Central"/>
+    <node id="High Barnet"/>
+    <node id="High Street Kensington"/>
+    <node id="Highbury &amp; Islington"/>
+    <node id="Highgate"/>
+    <node id="Hillingdon"/>
+    <node id="Holborn"/>
+    <node id="Holland Park"/>
+    <node id="Holloway Road"/>
+    <node id="Hornchurch"/>
+    <node id="Hounslow Central"/>
+    <node id="Hounslow East"/>
+    <node id="Hounslow West"/>
+    <node id="Hyde Park Corner"/>
+    <node id="Ickenham"/>
+    <node id="Kennington"/>
+    <node id="Kensal Green"/>
+    <node id="Kensington (Olympia)"/>
+    <node id="Kentish Town"/>
+    <node id="Kenton"/>
+    <node id="Kew Gardens"/>
+    <node id="Kilburn"/>
+    <node id="Kilburn Park"/>
+    <node id="King's Cross St Pancras"/>
+    <node id="Kingsbury"/>
+    <node id="Knightsbridge"/>
+    <node id="Ladbroke Grove"/>
+    <node id="Lambeth North"/>
+    <node id="Lancaster Gate"/>
+    <node id="Latimer Road"/>
+    <node id="Leicester Square"/>
+    <node id="Leyton"/>
+    <node id="Leytonstone"/>
+    <node id="Liverpool Street"/>
+    <node id="London Bridge"/>
+    <node id="Loughton"/>
+    <node id="Maida Vale"/>
+    <node id="Manor House"/>
+    <node id="Mansion House"/>
+    <node id="Marble Arch"/>
+    <node id="Marylebone"/>
+    <node id="Mile End"/>
+    <node id="Mill Hill East"/>
+    <node id="Monument"/>
+    <node id="Moor Park"/>
+    <node id="Moorgate"/>
+    <node id="Morden"/>
+    <node id="Mornington Crescent"/>
+    <node id="Neasden"/>
+    <node id="Newbury Park"/>
+    <node id="Nine Elms"/>
+    <node id="North Acton"/>
+    <node id="North Ealing"/>
+    <node id="North Greenwich"/>
+    <node id="North Harrow"/>
+    <node id="North Wembley"/>
+    <node id="Northfields"/>
+    <node id="Northolt"/>
+    <node id="Northwick Park"/>
+    <node id="Northwood"/>
+    <node id="Northwood Hills"/>
+    <node id="Notting Hill Gate"/>
+    <node id="Oakwood"/>
+    <node id="Old Street"/>
+    <node id="Osterley"/>
+    <node id="Oval"/>
+    <node id="Oxford Circus"/>
+    <node id="Paddington"/>
+    <node id="Park Royal"/>
+    <node id="Parsons Green"/>
+    <node id="Perivale"/>
+    <node id="Piccadilly Circus"/>
+    <node id="Pimlico"/>
+    <node id="Pinner"/>
+    <node id="Plaistow"/>
+    <node id="Preston Road"/>
+    <node id="Putney Bridge"/>
+    <node id="Queen's Park"/>
+    <node id="Queensbury"/>
+    <node id="Queensway"/>
+    <node id="Ravenscourt Park"/>
+    <node id="Rayners Lane"/>
+    <node id="Redbridge"/>
+    <node id="Regent's Park"/>
+    <node id="Richmond"/>
+    <node id="Rickmansworth"/>
+    <node id="Roding Valley"/>
+    <node id="Royal Oak"/>
+    <node id="Ruislip"/>
+    <node id="Ruislip Gardens"/>
+    <node id="Ruislip Manor"/>
+    <node id="Russell Square"/>
+    <node id="Seven Sisters"/>
+    <node id="Shepherd's Bush"/>
+    <node id="Shepherd's Bush Market"/>
+    <node id="Sloane Square"/>
+    <node id="Snaresbrook"/>
+    <node id="South Ealing"/>
+    <node id="South Harrow"/>
+    <node id="South Kensington"/>
+    <node id="South Kenton"/>
+    <node id="South Ruislip"/>
+    <node id="South Wimbledon"/>
+    <node id="South Woodford"/>
+    <node id="Southfields"/>
+    <node id="Southgate"/>
+    <node id="Southwark"/>
+    <node id="St James's Park"/>
+    <node id="St John's Wood"/>
+    <node id="St Paul's"/>
+    <node id="Stamford Brook"/>
+    <node id="Stanmore"/>
+    <node id="Stepney Green"/>
+    <node id="Stockwell"/>
+    <node id="Stonebridge Park"/>
+    <node id="Stratford"/>
+    <node id="Sudbury Hill"/>
+    <node id="Sudbury Town"/>
+    <node id="Swiss Cottage"/>
+    <node id="Temple"/>
+    <node id="Theydon Bois"/>
+    <node id="Tooting Bec"/>
+    <node id="Tooting Broadway"/>
+    <node id="Tottenham Court Road"/>
+    <node id="Tottenham Hale"/>
+    <node id="Totteridge &amp; Whetstone"/>
+    <node id="Tower Hill"/>
+    <node id="Tufnell Park"/>
+    <node id="Turnham Green"/>
+    <node id="Turnpike Lane"/>
+    <node id="Upminster"/>
+    <node id="Upminster Bridge"/>
+    <node id="Upney"/>
+    <node id="Upton Park"/>
+    <node id="Uxbridge"/>
+    <node id="Vauxhall"/>
+    <node id="Victoria"/>
+    <node id="Walthamstow Central"/>
+    <node id="Wanstead"/>
+    <node id="Warren Street"/>
+    <node id="Warwick Avenue"/>
+    <node id="Waterloo"/>
+    <node id="Watford"/>
+    <node id="Wembley Central"/>
+    <node id="Wembley Park"/>
+    <node id="West Acton"/>
+    <node id="West Brompton"/>
+    <node id="West Finchley"/>
+    <node id="West Ham"/>
+    <node id="West Hampstead"/>
+    <node id="West Harrow"/>
+    <node id="West Kensington"/>
+    <node id="West Ruislip"/>
+    <node id="Westbourne Park"/>
+    <node id="Westminster"/>
+    <node id="White City"/>
+    <node id="Whitechapel"/>
+    <node id="Willesden Green"/>
+    <node id="Willesden Junction"/>
+    <node id="Wimbledon"/>
+    <node id="Wimbledon Park"/>
+    <node id="Wood Green"/>
+    <node id="Wood Lane"/>
+    <node id="Woodford"/>
+    <node id="Woodside Park"/>
+    <edge source="Bank" target="Waterloo"/>
+    <edge source="Burnt Oak" target="Edgware"/>
+    <edge source="Burnt Oak" target="Colindale"/>
+    <edge source="Colindale" target="Hendon Central"/>
+    <edge source="Brent Cross" target="Hendon Central"/>
+    <edge source="Brent Cross" target="Golders Green"/>
+    <edge source="Golders Green" target="Hampstead"/>
+    <edge source="Belsize Park" target="Hampstead"/>
+    <edge source="Belsize Park" target="Chalk Farm"/>
+    <edge source="Camden Town" target="Chalk Farm"/>
+    <edge source="Camden Town" target="Mornington Crescent"/>
+    <edge source="Euston" target="Mornington Crescent"/>
+    <edge source="Euston" target="Warren Street"/>
+    <edge source="Goodge Street" target="Warren Street"/>
+    <edge source="Goodge Street" target="Tottenham Court Road"/>
+    <edge source="Leicester Square" target="Tottenham Court Road"/>
+    <edge source="Charing Cross" target="Leicester Square"/>
+    <edge source="Charing Cross" target="Embankment"/>
+    <edge source="Embankment" target="Waterloo"/>
+    <edge source="Kennington" target="Waterloo"/>
+    <edge source="Kennington" target="Nine Elms"/>
+    <edge source="Battersea Power Station" target="Nine Elms"/>
+    <edge source="Epping" target="Theydon Bois"/>
+    <edge source="Debden" target="Theydon Bois"/>
+    <edge source="Debden" target="Loughton"/>
+    <edge source="Buckhurst Hill" target="Loughton"/>
+    <edge source="Buckhurst Hill" target="Woodford"/>
+    <edge source="South Woodford" target="Woodford"/>
+    <edge source="Snaresbrook" target="South Woodford"/>
+    <edge source="Leytonstone" target="Snaresbrook"/>
+    <edge source="Leyton" target="Leytonstone"/>
+    <edge source="Leyton" target="Stratford"/>
+    <edge source="Mile End" target="Stratford"/>
+    <edge source="Bethnal Green" target="Mile End"/>
+    <edge source="Bethnal Green" target="Liverpool Street"/>
+    <edge source="Bank" target="Liverpool Street"/>
+    <edge source="Bank" target="St Paul's"/>
+    <edge source="Chancery Lane" target="St Paul's"/>
+    <edge source="Chancery Lane" target="Holborn"/>
+    <edge source="Holborn" target="Tottenham Court Road"/>
+    <edge source="Oxford Circus" target="Tottenham Court Road"/>
+    <edge source="Marble Arch" target="Oxford Circus"/>
+    <edge source="Lancaster Gate" target="Marble Arch"/>
+    <edge source="Lancaster Gate" target="Queensway"/>
+    <edge source="Notting Hill Gate" target="Queensway"/>
+    <edge source="Holland Park" target="Notting Hill Gate"/>
+    <edge source="Holland Park" target="Shepherd's Bush"/>
+    <edge source="Shepherd's Bush" target="White City"/>
+    <edge source="East Acton" target="White City"/>
+    <edge source="East Acton" target="North Acton"/>
+    <edge source="Hanger Lane" target="North Acton"/>
+    <edge source="Hanger Lane" target="Perivale"/>
+    <edge source="Greenford" target="Perivale"/>
+    <edge source="Greenford" target="Northolt"/>
+    <edge source="Northolt" target="South Ruislip"/>
+    <edge source="Ruislip Gardens" target="South Ruislip"/>
+    <edge source="Ruislip Gardens" target="West Ruislip"/>
+    <edge source="Goldhawk Road" target="Hammersmith"/>
+    <edge source="Goldhawk Road" target="Shepherd's Bush Market"/>
+    <edge source="Shepherd's Bush Market" target="Wood Lane"/>
+    <edge source="Latimer Road" target="Wood Lane"/>
+    <edge source="Ladbroke Grove" target="Latimer Road"/>
+    <edge source="Ladbroke Grove" target="Westbourne Park"/>
+    <edge source="Royal Oak" target="Westbourne Park"/>
+    <edge source="Paddington" target="Royal Oak"/>
+    <edge source="Edgware Road" target="Paddington"/>
+    <edge source="Baker Street" target="Edgware Road"/>
+    <edge source="Baker Street" target="Great Portland Street"/>
+    <edge source="Euston Square" target="Great Portland Street"/>
+    <edge source="Euston Square" target="King's Cross St Pancras"/>
+    <edge source="Farringdon" target="King's Cross St Pancras"/>
+    <edge source="Barbican" target="Farringdon"/>
+    <edge source="Barbican" target="Moorgate"/>
+    <edge source="Liverpool Street" target="Moorgate"/>
+    <edge source="Aldgate" target="Liverpool Street"/>
+    <edge source="Aldgate" target="Tower Hill"/>
+    <edge source="Monument" target="Tower Hill"/>
+    <edge source="Cannon Street" target="Monument"/>
+    <edge source="Cannon Street" target="Mansion House"/>
+    <edge source="Blackfriars" target="Mansion House"/>
+    <edge source="Blackfriars" target="Temple"/>
+    <edge source="Embankment" target="Temple"/>
+    <edge source="Embankment" target="Westminster"/>
+    <edge source="St James's Park" target="Westminster"/>
+    <edge source="St James's Park" target="Victoria"/>
+    <edge source="Sloane Square" target="Victoria"/>
+    <edge source="Sloane Square" target="South Kensington"/>
+    <edge source="Gloucester Road" target="South Kensington"/>
+    <edge source="Gloucester Road" target="High Street Kensington"/>
+    <edge source="High Street Kensington" target="Notting Hill Gate"/>
+    <edge source="Bayswater" target="Notting Hill Gate"/>
+    <edge source="Bayswater" target="Paddington"/>
+    <edge source="Ealing Broadway" target="Ealing Common"/>
+    <edge source="Acton Town" target="Ealing Common"/>
+    <edge source="Acton Town" target="Chiswick Park"/>
+    <edge source="Chiswick Park" target="Turnham Green"/>
+    <edge source="Stamford Brook" target="Turnham Green"/>
+    <edge source="Ravenscourt Park" target="Stamford Brook"/>
+    <edge source="Hammersmith" target="Ravenscourt Park"/>
+    <edge source="Barons Court" target="Hammersmith"/>
+    <edge source="Barons Court" target="West Kensington"/>
+    <edge source="Earl's Court" target="West Kensington"/>
+    <edge source="Earl's Court" target="Gloucester Road"/>
+    <edge source="Aldgate East" target="Tower Hill"/>
+    <edge source="Aldgate East" target="Whitechapel"/>
+    <edge source="Stepney Green" target="Whitechapel"/>
+    <edge source="Mile End" target="Stepney Green"/>
+    <edge source="Bow Road" target="Mile End"/>
+    <edge source="Bow Road" target="Bromley-By-Bow"/>
+    <edge source="Bromley-By-Bow" target="West Ham"/>
+    <edge source="Plaistow" target="West Ham"/>
+    <edge source="Plaistow" target="Upton Park"/>
+    <edge source="East Ham" target="Upton Park"/>
+    <edge source="Barking" target="East Ham"/>
+    <edge source="Barking" target="Upney"/>
+    <edge source="Becontree" target="Upney"/>
+    <edge source="Becontree" target="Dagenham Heathway"/>
+    <edge source="Dagenham East" target="Dagenham Heathway"/>
+    <edge source="Dagenham East" target="Elm Park"/>
+    <edge source="Elm Park" target="Hornchurch"/>
+    <edge source="Hornchurch" target="Upminster Bridge"/>
+    <edge source="Upminster" target="Upminster Bridge"/>
+    <edge source="Harrow &amp; Wealdstone" target="Kenton"/>
+    <edge source="Kenton" target="South Kenton"/>
+    <edge source="North Wembley" target="South Kenton"/>
+    <edge source="North Wembley" target="Wembley Central"/>
+    <edge source="Stonebridge Park" target="Wembley Central"/>
+    <edge source="Harlesden" target="Stonebridge Park"/>
+    <edge source="Harlesden" target="Willesden Junction"/>
+    <edge source="Kensal Green" target="Willesden Junction"/>
+    <edge source="Kensal Green" target="Queen's Park"/>
+    <edge source="Kilburn Park" target="Queen's Park"/>
+    <edge source="Kilburn Park" target="Maida Vale"/>
+    <edge source="Maida Vale" target="Warwick Avenue"/>
+    <edge source="Paddington" target="Warwick Avenue"/>
+    <edge source="Edgware Road" target="Marylebone"/>
+    <edge source="Baker Street" target="Marylebone"/>
+    <edge source="Baker Street" target="Regent's Park"/>
+    <edge source="Oxford Circus" target="Regent's Park"/>
+    <edge source="Oxford Circus" target="Piccadilly Circus"/>
+    <edge source="Charing Cross" target="Piccadilly Circus"/>
+    <edge source="Lambeth North" target="Waterloo"/>
+    <edge source="Elephant &amp; Castle" target="Lambeth North"/>
+    <edge source="Stratford" target="West Ham"/>
+    <edge source="Canning Town" target="West Ham"/>
+    <edge source="Canning Town" target="North Greenwich"/>
+    <edge source="Canary Wharf" target="North Greenwich"/>
+    <edge source="Canada Water" target="Canary Wharf"/>
+    <edge source="Bermondsey" target="Canada Water"/>
+    <edge source="Bermondsey" target="London Bridge"/>
+    <edge source="London Bridge" target="Southwark"/>
+    <edge source="Southwark" target="Waterloo"/>
+    <edge source="Waterloo" target="Westminster"/>
+    <edge source="Green Park" target="Westminster"/>
+    <edge source="Bond Street" target="Green Park"/>
+    <edge source="Baker Street" target="Bond Street"/>
+    <edge source="Baker Street" target="St John's Wood"/>
+    <edge source="St John's Wood" target="Swiss Cottage"/>
+    <edge source="Finchley Road" target="Swiss Cottage"/>
+    <edge source="Finchley Road" target="West Hampstead"/>
+    <edge source="Kilburn" target="West Hampstead"/>
+    <edge source="Kilburn" target="Willesden Green"/>
+    <edge source="Dollis Hill" target="Willesden Green"/>
+    <edge source="Dollis Hill" target="Neasden"/>
+    <edge source="Neasden" target="Wembley Park"/>
+    <edge source="Kingsbury" target="Wembley Park"/>
+    <edge source="Kingsbury" target="Queensbury"/>
+    <edge source="Canons Park" target="Queensbury"/>
+    <edge source="Canons Park" target="Stanmore"/>
+    <edge source="Baker Street" target="Finchley Road"/>
+    <edge source="Finchley Road" target="Wembley Park"/>
+    <edge source="Preston Road" target="Wembley Park"/>
+    <edge source="Northwick Park" target="Preston Road"/>
+    <edge source="Harrow-on-the-Hill" target="Northwick Park"/>
+    <edge source="Harrow-on-the-Hill" target="North Harrow"/>
+    <edge source="North Harrow" target="Pinner"/>
+    <edge source="Northwood Hills" target="Pinner"/>
+    <edge source="Northwood" target="Northwood Hills"/>
+    <edge source="Moor Park" target="Northwood"/>
+    <edge source="Moor Park" target="Rickmansworth"/>
+    <edge source="Chorleywood" target="Rickmansworth"/>
+    <edge source="Chalfont &amp; Latimer" target="Chorleywood"/>
+    <edge source="Amersham" target="Chalfont &amp; Latimer"/>
+    <edge source="Aldgate East" target="Liverpool Street"/>
+    <edge source="Cockfosters" target="Oakwood"/>
+    <edge source="Oakwood" target="Southgate"/>
+    <edge source="Arnos Grove" target="Southgate"/>
+    <edge source="Arnos Grove" target="Bounds Green"/>
+    <edge source="Bounds Green" target="Wood Green"/>
+    <edge source="Turnpike Lane" target="Wood Green"/>
+    <edge source="Manor House" target="Turnpike Lane"/>
+    <edge source="Finsbury Park" target="Manor House"/>
+    <edge source="Arsenal" target="Finsbury Park"/>
+    <edge source="Arsenal" target="Holloway Road"/>
+    <edge source="Caledonian Road" target="Holloway Road"/>
+    <edge source="Caledonian Road" target="King's Cross St Pancras"/>
+    <edge source="King's Cross St Pancras" target="Russell Square"/>
+    <edge source="Holborn" target="Russell Square"/>
+    <edge source="Covent Garden" target="Holborn"/>
+    <edge source="Covent Garden" target="Leicester Square"/>
+    <edge source="Leicester Square" target="Piccadilly Circus"/>
+    <edge source="Green Park" target="Piccadilly Circus"/>
+    <edge source="Green Park" target="Hyde Park Corner"/>
+    <edge source="Hyde Park Corner" target="Knightsbridge"/>
+    <edge source="Knightsbridge" target="South Kensington"/>
+    <edge source="Barons Court" target="Earl's Court"/>
+    <edge source="Hammersmith" target="Turnham Green"/>
+    <edge source="Acton Town" target="Turnham Green"/>
+    <edge source="Acton Town" target="South Ealing"/>
+    <edge source="Northfields" target="South Ealing"/>
+    <edge source="Boston Manor" target="Northfields"/>
+    <edge source="Boston Manor" target="Osterley"/>
+    <edge source="Hounslow East" target="Osterley"/>
+    <edge source="Hounslow Central" target="Hounslow East"/>
+    <edge source="Hounslow Central" target="Hounslow West"/>
+    <edge source="Hatton Cross" target="Hounslow West"/>
+    <edge source="Hatton Cross" target="Heathrow Terminals 2 &amp; 3"/>
+    <edge source="Heathrow Terminal 5" target="Heathrow Terminals 2 &amp; 3"/>
+    <edge source="Brixton" target="Stockwell"/>
+    <edge source="Stockwell" target="Vauxhall"/>
+    <edge source="Pimlico" target="Vauxhall"/>
+    <edge source="Pimlico" target="Victoria"/>
+    <edge source="Green Park" target="Victoria"/>
+    <edge source="Green Park" target="Oxford Circus"/>
+    <edge source="Oxford Circus" target="Warren Street"/>
+    <edge source="Euston" target="King's Cross St Pancras"/>
+    <edge source="Highbury &amp; Islington" target="King's Cross St Pancras"/>
+    <edge source="Finsbury Park" target="Highbury &amp; Islington"/>
+    <edge source="Finsbury Park" target="Seven Sisters"/>
+    <edge source="Seven Sisters" target="Tottenham Hale"/>
+    <edge source="Blackhorse Road" target="Tottenham Hale"/>
+    <edge source="Blackhorse Road" target="Walthamstow Central"/>
+    <edge source="Bond Street" target="Marble Arch"/>
+    <edge source="Bond Street" target="Oxford Circus"/>
+    <edge source="Leytonstone" target="Wanstead"/>
+    <edge source="Redbridge" target="Wanstead"/>
+    <edge source="Gants Hill" target="Redbridge"/>
+    <edge source="Gants Hill" target="Newbury Park"/>
+    <edge source="Barkingside" target="Newbury Park"/>
+    <edge source="Barkingside" target="Fairlop"/>
+    <edge source="Fairlop" target="Hainault"/>
+    <edge source="North Acton" target="West Acton"/>
+    <edge source="Ealing Broadway" target="West Acton"/>
+    <edge source="Roding Valley" target="Woodford"/>
+    <edge source="Chigwell" target="Roding Valley"/>
+    <edge source="Chigwell" target="Grange Hill"/>
+    <edge source="Grange Hill" target="Hainault"/>
+    <edge source="Chalfont &amp; Latimer" target="Chesham"/>
+    <edge source="Croxley" target="Watford"/>
+    <edge source="Croxley" target="Moor Park"/>
+    <edge source="Harrow-on-the-Hill" target="West Harrow"/>
+    <edge source="Rayners Lane" target="West Harrow"/>
+    <edge source="Eastcote" target="Rayners Lane"/>
+    <edge source="Eastcote" target="Ruislip Manor"/>
+    <edge source="Ruislip" target="Ruislip Manor"/>
+    <edge source="Ickenham" target="Ruislip"/>
+    <edge source="Hillingdon" target="Ickenham"/>
+    <edge source="Hillingdon" target="Uxbridge"/>
+    <edge source="Earl's Court" target="High Street Kensington"/>
+    <edge source="Earl's Court" target="West Brompton"/>
+    <edge source="Fulham Broadway" target="West Brompton"/>
+    <edge source="Fulham Broadway" target="Parsons Green"/>
+    <edge source="Parsons Green" target="Putney Bridge"/>
+    <edge source="East Putney" target="Putney Bridge"/>
+    <edge source="East Putney" target="Southfields"/>
+    <edge source="Southfields" target="Wimbledon Park"/>
+    <edge source="Wimbledon" target="Wimbledon Park"/>
+    <edge source="Earl's Court" target="Kensington (Olympia)"/>
+    <edge source="Gunnersbury" target="Turnham Green"/>
+    <edge source="Gunnersbury" target="Kew Gardens"/>
+    <edge source="Kew Gardens" target="Richmond"/>
+    <edge source="Morden" target="South Wimbledon"/>
+    <edge source="Colliers Wood" target="South Wimbledon"/>
+    <edge source="Colliers Wood" target="Tooting Broadway"/>
+    <edge source="Tooting Bec" target="Tooting Broadway"/>
+    <edge source="Balham" target="Tooting Bec"/>
+    <edge source="Balham" target="Clapham South"/>
+    <edge source="Clapham Common" target="Clapham South"/>
+    <edge source="Clapham Common" target="Clapham North"/>
+    <edge source="Clapham North" target="Stockwell"/>
+    <edge source="Oval" target="Stockwell"/>
+    <edge source="Kennington" target="Oval"/>
+    <edge source="Elephant &amp; Castle" target="Kennington"/>
+    <edge source="Borough" target="Elephant &amp; Castle"/>
+    <edge source="Borough" target="London Bridge"/>
+    <edge source="Bank" target="London Bridge"/>
+    <edge source="Bank" target="Moorgate"/>
+    <edge source="Moorgate" target="Old Street"/>
+    <edge source="Angel" target="Old Street"/>
+    <edge source="Angel" target="King's Cross St Pancras"/>
+    <edge source="Camden Town" target="Euston"/>
+    <edge source="Finchley Central" target="Mill Hill East"/>
+    <edge source="Camden Town" target="Kentish Town"/>
+    <edge source="Kentish Town" target="Tufnell Park"/>
+    <edge source="Archway" target="Tufnell Park"/>
+    <edge source="Archway" target="Highgate"/>
+    <edge source="East Finchley" target="Highgate"/>
+    <edge source="East Finchley" target="Finchley Central"/>
+    <edge source="Finchley Central" target="West Finchley"/>
+    <edge source="West Finchley" target="Woodside Park"/>
+    <edge source="Totteridge &amp; Whetstone" target="Woodside Park"/>
+    <edge source="High Barnet" target="Totteridge &amp; Whetstone"/>
+    <edge source="Heathrow Terminal 4" target="Heathrow Terminals 2 &amp; 3"/>
+    <edge source="Hatton Cross" target="Heathrow Terminal 4"/>
+    <edge source="Rayners Lane" target="South Harrow"/>
+    <edge source="South Harrow" target="Sudbury Hill"/>
+    <edge source="Sudbury Hill" target="Sudbury Town"/>
+    <edge source="Alperton" target="Sudbury Town"/>
+    <edge source="Alperton" target="Park Royal"/>
+    <edge source="North Ealing" target="Park Royal"/>
+    <edge source="Ealing Common" target="North Ealing"/>
+    <edge source="Mansion House" target="Temple"/>
+  </graph>
+</graphml>

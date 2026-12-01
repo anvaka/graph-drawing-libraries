@@ -32,7 +32,12 @@ export default function runSuite(graphReadyCallback) {
 
     // Measurements (scripts/measure.js) count from here: the library gets the graph
     performance.mark('graph-ready', { detail: { nodes, links } });
-    graphReadyCallback(graph);
+    // A demo may return a function that tells where the nodes are now, as
+    // [[id, x, y], ...] with a z for a layout in space, and nothing while the
+    // library has no layout yet. Layout quality measurements
+    // (scripts/quality.js) call it.
+    const positions = graphReadyCallback(graph);
+    if (typeof positions === 'function') window.runSuite.positions = positions;
   }, error => {
     const message = `Could not load the graph "${name}": ${error.message}`;
     tellRunner({ name, error: message });

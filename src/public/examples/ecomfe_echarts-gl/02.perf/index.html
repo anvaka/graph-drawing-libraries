@@ -45,6 +45,19 @@
         links: links
       }]
     });
+
+    // where the nodes are now: the layout quality measurements ask for it.
+    // The layout lives in a texture of the GPU, and echarts-gl has no public
+    // way to read it: this goes through the insides of the series view
+    return function () {
+      var view = chart.getViewOfSeriesModel(chart.getModel().getSeriesByIndex(0));
+      var layout = view && view._forceLayoutInstance;
+      if (!layout) return null;
+      var at = layout.getNodePosition(view.viewGL.layer.renderer);
+      return nodes.map(function (node, index) {
+        return [node.name, at[index * 2], at[index * 2 + 1]];
+      });
+    };
   });
 </script>
 </body>

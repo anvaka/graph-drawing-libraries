@@ -52,6 +52,14 @@
     graph.setPointPositions(positions);
     graph.setLinks(links);
     graph.render();
+
+    // where the nodes are now: the layout quality measurements ask for it
+    return function () {
+      var at = graph.getPointPositions();
+      return Array.from(indexOf.keys()).map(function (id, index) {
+        return [id, at[index * 2], at[index * 2 + 1]];
+      });
+    };
   });
 </script>
 </body>

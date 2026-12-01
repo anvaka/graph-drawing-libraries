@@ -1,11 +1,14 @@
 /**
  * The list of libraries (data/libraries.json) merged with their GitHub
  * statistics (data/stats.json, produced by `npm run stats`) and with what we
- * measured about them (data/limits.json, produced by `npm run measure`).
+ * measured about them: how large a graph they take (data/limits.json,
+ * produced by `npm run measure`) and how good their layouts are
+ * (data/quality.json, produced by `npm run quality`).
  */
 import libraries from '../data/libraries.json';
 import limits from '../data/limits.json';
 import stats from '../data/stats.json';
+import { distanceError } from './qualityData.js';
 
 const statsByRepo = new Map(stats.libraries.map(record => [record.repo, record]));
 
@@ -45,7 +48,10 @@ export default libraries.map(library => ({
   froze: limits.libraries[library.example]?.froze,
   // The smallest graph that ended with an error of the library instead of a
   // drawing, when that happened below any freeze
-  failed: limits.libraries[library.example]?.failed
+  failed: limits.libraries[library.example]?.failed,
+  // How far the distances in its layouts are from the distances in the graph,
+  // on average over the graphs of the layout quality page
+  layoutError: distanceError(library.example)
 }));
 
 /** How the measurements were made: a computer `slowdown` times slower, silent for `frozenMs` */

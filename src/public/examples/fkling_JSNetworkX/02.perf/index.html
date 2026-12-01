@@ -35,6 +35,12 @@ runSuite(function (ngraph) {
     G.addEdgesFrom(edges);
 
     jsnx.draw(G, { element: '#mynetwork' });
+
+    // where the nodes are now: the layout quality measurements ask for it.
+    // JSNetworkX draws with d3, which keeps the position next to every node
+    return function () {
+      return d3.selectAll('#mynetwork .node').data().map(function (d) { return [d.node, d.x, d.y]; });
+    };
   });
 </script>
 </body>

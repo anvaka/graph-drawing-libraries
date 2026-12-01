@@ -31,7 +31,7 @@
       edges.push({ data: { source: link.fromId.toString(), target: link.toId.toString() } });
     })
 
-    cytoscape({
+    var cy = cytoscape({
       container: document.getElementById('mynetwork'),
 
       style: cytoscape.stylesheet()
@@ -49,6 +49,13 @@
         name: 'cose'
       }
     });
+
+    // where the nodes are now: the layout quality measurements ask for it
+    return function () {
+      return cy.nodes().map(function (node) {
+        return [node.id(), node.position('x'), node.position('y')];
+      });
+    };
 });
 </script>
 </body>
