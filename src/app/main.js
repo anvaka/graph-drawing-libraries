@@ -1,4 +1,6 @@
 import libraries, { currentExample, demoAddress, generated, measurement } from './libraries.js';
+import { measures, quality } from './qualityData.js';
+import { layoutPicture } from './picture.js';
 
 const app = document.querySelector('#app');
 
@@ -89,11 +91,11 @@ function renderAll() {
       'Missing a library? ',
       h('a', { href: 'https://github.com/anvaka/graph-drawing-libraries/issues' }, 'Open an issue'), '.'
     ),
+    qualityTeaser(),
     h('p', { className: 'note' },
       '"Largest graph" is how large a graph, nodes and links together, a library drew before it froze the tab: ',
       h('a', { href: '#measurements' }, 'how we measured it'), '. ',
-      '"Distance error" is how far the distances in its layouts are from the distances in the graph: ',
-      h('a', { href: 'quality/' }, 'layout quality'), ' has the pictures.'
+      '"Distance error" is how far the distances in its layouts are from the distances in the graph.'
     ),
     h('div', { className: 'sort-picker' }, h('label', {}, 'Sort by ', picker), direction),
     h('div', { className: 'table-scroll' },
@@ -131,6 +133,39 @@ function renderAll() {
     });
     body.replaceChildren(...[...libraries].sort(compare).map(renderRow));
   }
+}
+
+/**
+ * A link to the page about layout quality that shows what is there: the grid
+ * as some of the libraries lay it out, from the best layout to the worst.
+ */
+function qualityTeaser() {
+  const SHOWN = 8;
+  const graph = quality.graphs.find(candidate => candidate.id === 'grid');
+  if (!graph) return null;
+
+  const error = measures[0];
+  const ranked = libraries
+    .map(library => ({ library, numbers: quality.libraries[library.example]?.[graph.id] }))
+    .filter(({ numbers }) => numbers && numbers.stress != null)
+    .sort((a, b) => error.value(a.numbers) - error.value(b.numbers));
+  // Nobody is picked by hand: every third library of the ranking
+  const step = Math.ceil(ranked.length / SHOWN);
+  const shown = ranked.filter((_, index) => index % step === 0);
+  if (shown.length < 2) return null;
+
+  const layouts = fetch(`quality/${graph.id}.json`).then(response => (response.ok ? response.json() : {}));
+  return h('a', { className: 'teaser', href: `quality/?graph=${graph.id}` },
+    h('span', { className: 'teaser-text' },
+      h('strong', {}, 'Layout quality'),
+      `The same grid of ${graph.nodes} nodes, as different libraries lay it out. The number is the distance error: less is better.`,
+      h('span', { className: 'more' }, 'All libraries on all graphs →')
+    ),
+    h('span', { className: 'teaser-pictures' }, shown.map(({ library, numbers }) => h('span', {},
+      layoutPicture(layouts.then(file => ({ positions: file.layouts?.[library.example], links: file.links }))),
+      h('span', {}, library.name.split('/').pop()), h('span', {}, error.format(error.value(numbers)))
+    )))
+  );
 }
 
 function rememberedSort() {

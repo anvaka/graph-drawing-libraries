@@ -61,6 +61,26 @@ a:hover {
   color: var(--text);
 }
 
+/* The pages of the website, next to its name */
+.site-nav {
+  display: flex;
+  gap: 16px;
+  font-size: 15px;
+}
+
+.site-nav a {
+  color: var(--muted);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current] {
+  color: var(--text);
+}
+
+.site-nav a[aria-current] {
+  font-weight: 600;
+}
+
 .container {
   max-width: 1320px;
   margin: 0 auto;
@@ -190,7 +210,8 @@ tbody tr:hover {
   font-variant-numeric: tabular-nums;
 }
 
-th button {
+th button,
+.matrix .head button {
   padding: 0;
   font: inherit;
   font-weight: 600;
@@ -200,7 +221,8 @@ th button {
   cursor: pointer;
 }
 
-th button::after {
+th button::after,
+.matrix .head button::after {
   display: inline-block;
   width: 1em;
   margin-left: 2px;
@@ -208,11 +230,13 @@ th button::after {
   color: var(--muted);
 }
 
-th[aria-sort='ascending'] button::after {
+th[aria-sort='ascending'] button::after,
+.matrix .head[data-order='ascending'] button::after {
   content: '↑';
 }
 
-th[aria-sort='descending'] button::after {
+th[aria-sort='descending'] button::after,
+.matrix .head[data-order='descending'] button::after {
   content: '↓';
 }
 
@@ -654,6 +678,10 @@ input {
 }
 
 @media (max-width: 859px) {
+  .performance .site-header > .brand {
+    margin-right: auto;
+  }
+
   .library-list,
   .library-info .about,
   .performance .site-header > a:last-child {
@@ -686,6 +714,100 @@ input {
   .notice {
     padding-left: 16px;
     padding-right: 16px;
+  }
+}
+
+/* The list of libraries shows what the page about layout quality has: one
+   graph as some of the libraries lay it out */
+.teaser {
+  display: flex;
+  align-items: center;
+  gap: 8px 32px;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.teaser:hover {
+  text-decoration: none;
+  border-color: var(--link);
+}
+
+.teaser-text {
+  flex: 0 1 300px;
+}
+
+.teaser-text strong,
+.teaser-text .more {
+  display: block;
+}
+
+.teaser-text .more {
+  margin-top: 4px;
+  color: var(--link);
+}
+
+.teaser-pictures {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.teaser-pictures .picture {
+  max-width: 104px;
+  margin: 0 auto;
+}
+
+/* The name of a library, and its number under it */
+.teaser-pictures span span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 959px) {
+  .teaser {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .teaser-text {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 719px) {
+  /* Four pictures fit a phone: every second one stays */
+  .teaser-pictures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .teaser-pictures > :nth-child(even) {
+    display: none;
+  }
+
+  .teaser-text {
+    font-size: 15px;
+  }
+}
+
+/* A phone has room for the name of the website and its pages, not for more */
+@media (max-width: 479px) {
+  .site-header {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .site-header > a:last-child {
+    display: none;
   }
 }
 
@@ -736,8 +858,12 @@ input {
   color: var(--text);
 }
 
-.matrix-scroll {
-  overflow-x: auto;
+/* A narrow screen scrolls the matrix sideways. A wide one must not: the heads
+   of the columns stay at the top of the window only without it. */
+@media (max-width: 859px) {
+  .matrix-scroll {
+    overflow-x: auto;
+  }
 }
 
 /* Libraries in rows, graphs in columns */
@@ -755,9 +881,43 @@ input {
 
 .matrix .head {
   align-self: stretch;
+  position: sticky;
+  top: 0;
+  z-index: 2;
   font-weight: 600;
   text-align: center;
+  background: var(--background);
   border-bottom-width: 2px;
+}
+
+/* The arrow of the sorted column takes no room, so a title neither moves
+   nor wraps when its column is the sorted one */
+.matrix .head button {
+  position: relative;
+}
+
+.matrix .head button::after {
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+}
+
+/* "Average" ends at the edge of the matrix: its arrow goes in front of it */
+.matrix .head.average button::after {
+  left: auto;
+  right: 100%;
+  margin: 0 2px 0 0;
+  text-align: right;
+}
+
+/* The arrow of a title that fills its column sticks out of it: the next
+   column must not cover it */
+.matrix .head[data-order] {
+  z-index: 3;
+}
+
+.matrix .head.name {
+  z-index: 4;
 }
 
 .matrix .head small {
@@ -765,6 +925,15 @@ input {
   font-size: 12px;
   font-weight: 400;
   color: var(--muted);
+}
+
+.matrix .name a,
+.layout .name a {
+  color: inherit;
+}
+
+.matrix .chosen {
+  font-weight: 600;
 }
 
 .matrix .name {
@@ -808,9 +977,12 @@ input {
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
-  font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+.matrix .head.average {
+  font-weight: 600;
 }
 
 .matrix .divider {

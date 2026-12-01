@@ -11,10 +11,13 @@
   <body>
     <header class="site-header">
       <a class="brand" href="../#/all">We <span class="heart">♥</span> Graphs</a>
+      <nav class="site-nav" aria-label="Website">
+        <a href="../">Libraries</a>
+        <a href="../quality/" aria-current="page">Layout quality</a>
+      </nav>
       <a href="https://github.com/anvaka/graph-drawing-libraries">GitHub</a>
     </header>
     <main class="container quality">
-      <p><a href="../#/all">← All libraries</a></p>
       <h1>Layout quality</h1>
       <p class="lead">
         Every library of the list drew the same <span data-fill="graphs">six</span> graphs,
@@ -27,9 +30,10 @@
 
       <form class="quality-controls">
         <label>Graph <select id="graph"></select></label>
-        <label>Number <select id="measure"></select></label>
+        <label>Measure <select id="measure"></select></label>
       </form>
       <p id="about" class="note"></p>
+      <p id="order" class="note"></p>
 
       <div id="results"></div>
 
