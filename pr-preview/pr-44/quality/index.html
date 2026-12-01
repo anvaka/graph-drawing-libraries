@@ -6,17 +6,21 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ctext y=%2714%27 font-size=%2716%27 fill=%27%23d1242f%27%3E♥%3C/text%3E%3C/svg%3E">
     <title>Layout quality of JavaScript graph drawing libraries</title>
     <meta name="description" content="The same six graphs laid out by JavaScript graph drawing libraries, with stress, crossings and other measures of every layout.">
-    <script type="module" crossorigin src="../assets/index-FDiK6nMW.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/libraries-Ja4kKNrP.js">
-    <link rel="stylesheet" crossorigin href="../assets/libraries-BThnhYU7.css">
+    <script type="module" crossorigin src="../assets/index-BUfw8vUE.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/libraries-CVRfKjtA.js">
+    <link rel="modulepreload" crossorigin href="../assets/picture-DiAWv4TZ.js">
+    <link rel="stylesheet" crossorigin href="../assets/libraries-Dj5eerNT.css">
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="../#/all">We <span class="heart">♥</span> Graphs</a>
+      <nav class="site-nav" aria-label="Website">
+        <a href="../">Libraries</a>
+        <a href="../quality/" aria-current="page">Layout quality</a>
+      </nav>
       <a href="https://github.com/anvaka/graph-drawing-libraries">GitHub</a>
     </header>
     <main class="container quality">
-      <p><a href="../#/all">← All libraries</a></p>
       <h1>Layout quality</h1>
       <p class="lead">
         Every library of the list drew the same <span data-fill="graphs">six</span> graphs,
@@ -29,9 +33,10 @@
 
       <form class="quality-controls">
         <label>Graph <select id="graph"></select></label>
-        <label>Number <select id="measure"></select></label>
+        <label>Measure <select id="measure"></select></label>
       </form>
       <p id="about" class="note"></p>
+      <p id="order" class="note"></p>
 
       <div id="results"></div>
 
