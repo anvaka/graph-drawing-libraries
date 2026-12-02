@@ -50,8 +50,7 @@ const pictures = new Map(quality.graphs.map(graph => [graph.id, fetch(`./${graph
 graphSelect.add(new Option('All six', ALL));
 quality.graphs.forEach(graph => graphSelect.add(new Option(graph.title, graph.id)));
 measures.forEach(measure => measureSelect.add(new Option(measure.title, measure.key)));
-// A narrow screen has no room for seven columns: it starts with one graph
-graphSelect.value = known(graphSelect, query.get('graph')) || (window.matchMedia('(max-width: 859px)').matches ? quality.graphs[0].id : ALL);
+graphSelect.value = known(graphSelect, query.get('graph')) || ALL;
 measureSelect.value = known(measureSelect, query.get('by')) || measures[0].key;
 [graphSelect, measureSelect].forEach(select => select.addEventListener('change', show));
 
@@ -82,7 +81,7 @@ function show() {
   );
   document.querySelector('#order').textContent = graph
     ? `${graph.title}: ${numberFormat.format(graph.nodes)} nodes, ${numberFormat.format(graph.links)} links. ${graph.about}`
-    : `The libraries are in the order of ${orderName(measure)}. Click the head of a column to sort by it.`;
+    : `The libraries are in the order of ${orderName(measure)}. Tap or click the head of a column to sort by it.`;
   results.replaceChildren(graph ? cardsOf(graph, measure) : matrixOf(measure));
 }
 
@@ -114,12 +113,15 @@ function orderName(measure) {
 function matrixOf(measure) {
   const matrix = element('div', { className: 'matrix' });
   matrix.style.setProperty('--graphs', quality.graphs.length);
-  matrix.append(
+  // A wide screen has the rows as rows of one table. A narrow one shows a row
+  // as a block: the name and the average over six small pictures.
+  const rowOf = (className, ...cells) => element('div', { className: `row ${className}` }, ...cells);
+  matrix.append(rowOf('heads',
     headOf(NAME, measure, 'Library'),
     ...quality.graphs.map(graph => headOf(graph.id, measure, graph.title,
-      `${numberFormat.format(graph.nodes)} nodes, ${numberFormat.format(graph.links)} links`)),
+      `${numberFormat.format(graph.nodes)} nodes, ${numberFormat.format(graph.links)} links`, graph.short)),
     headOf(AVERAGE, measure, 'Average', measure.title.toLowerCase())
-  );
+  ));
 
   for (const group of groups) {
     if (!group.rows.length) continue;
@@ -127,22 +129,23 @@ function matrixOf(measure) {
     for (const row of matrixRows(group, measure)) {
       const numbers = group.numbers[row.id] || {};
       const average = averageOf(numbers, measure);
-      matrix.append(
+      matrix.append(rowOf('',
         element('div', { className: 'name' }, nameOf(row)),
         ...quality.graphs.map(graph => element('a', { className: 'cell', href: row.href(graph), title: summaryOf(numbers[graph.id]) },
           pictureOf(graph, group, row),
           element('span', { className: sort.key === graph.id ? 'chosen' : '' }, valueOf(numbers[graph.id], measure)))),
         element('div', { className: `average${sort.key === AVERAGE ? ' chosen' : ''}` }, average == null ? '—' : measure.format(average))
-      );
+      ));
     }
   }
-  return element('div', { className: 'matrix-scroll' }, matrix);
+  return matrix;
 }
 
 // The head of a column of the matrix: a click sorts the rows by the column,
-// one more click reverses them
-function headOf(key, measure, title, details) {
-  const button = element('button', { type: 'button' }, title);
+// one more click reverses them. `short` is a title for a column of a phone.
+function headOf(key, measure, title, details, short) {
+  const button = element('button', { type: 'button' },
+    short ? [element('span', { className: 'full' }, title), element('span', { className: 'short', ariaHidden: 'true' }, short)] : title);
   button.addEventListener('click', () => sortBy(key));
   const head = element('div', { className: `head ${key === NAME || key === AVERAGE ? key : ''}` },
     button, details ? element('small', {}, details) : '');

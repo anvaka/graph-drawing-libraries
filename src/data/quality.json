@@ -5,6 +5,7 @@
   "graphs": [
     {
       "id": "grid",
+      "short": "Grid",
       "title": "Grid 10 × 10",
       "query": "graph=grid&n=10&m=10",
       "about": "A mesh. Everybody knows what it should look like.",
@@ -13,6 +14,7 @@
     },
     {
       "id": "tree",
+      "short": "Tree",
       "title": "Binary tree",
       "query": "graph=balancedBinTree&n=6",
       "about": "A balanced binary tree of 6 levels. It can be drawn without crossings.",
@@ -21,6 +23,7 @@
     },
     {
       "id": "miserables",
+      "short": "Les Mis",
       "title": "Les Misérables",
       "query": "graph=Miserables",
       "about": "Characters of the novel, linked when they share a chapter: a small dense network with groups.",
@@ -29,6 +32,7 @@
     },
     {
       "id": "underground",
+      "short": "Tube",
       "title": "London Underground",
       "query": "graph=London%20Underground",
       "about": "Stations and the tracks between them: long chains and a busy middle.",
@@ -37,6 +41,7 @@
     },
     {
       "id": "mesh",
+      "short": "Mesh",
       "title": "Mesh dwt_419",
       "query": "graph=HB%2Fdwt_419",
       "about": "A structural engineering matrix from the SuiteSparse collection: a mesh of an irregular shape.",
@@ -45,6 +50,7 @@
     },
     {
       "id": "communities",
+      "short": "Clusters",
       "title": "Communities",
       "query": "graph=Benchmark%3A%20communities",
       "about": "Groups of nodes with many links inside of a group and few between them.",

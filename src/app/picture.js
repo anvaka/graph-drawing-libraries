@@ -45,7 +45,8 @@ function draw(canvas, positions, links) {
   // Many links make a picture darker than a few do
   context.globalAlpha = links.length > 1200 ? 0.3 : links.length > 400 ? 0.45 : 0.6;
   context.strokeStyle = color;
-  context.lineWidth = (size > 160 ? 0.8 : 0.6) * ratio;
+  // A small picture has thinner links and smaller nodes, or it is a blot
+  context.lineWidth = (size > 160 ? 0.8 : size > 80 ? 0.6 : 0.4) * ratio;
   context.beginPath();
   for (let i = 0; i < links.length; i += 2) {
     context.moveTo(...at(links[i]));
@@ -55,7 +56,7 @@ function draw(canvas, positions, links) {
 
   context.globalAlpha = 1;
   context.fillStyle = color;
-  const radius = (size > 160 ? 1.6 : 1.1) * (nodes > 200 ? 0.8 : 1) * ratio;
+  const radius = (size > 160 ? 1.6 : Math.max(0.5, Math.min(1.1, size / 90))) * (nodes > 200 ? 0.8 : 1) * ratio;
   context.beginPath();
   for (let index = 0; index < nodes; index++) {
     const [x, y] = at(index);

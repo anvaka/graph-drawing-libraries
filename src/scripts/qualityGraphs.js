@@ -11,12 +11,12 @@ import { isConnected, simpleGraph } from '../app/layoutQuality.js';
 // Small enough for every library, and different in what they ask from a layout.
 // All of them are connected: stress needs a path between every two nodes.
 export const GRAPHS = [
-  { id: 'grid', title: 'Grid 10 × 10', query: 'graph=grid&n=10&m=10', about: 'A mesh. Everybody knows what it should look like.' },
-  { id: 'tree', title: 'Binary tree', query: 'graph=balancedBinTree&n=6', about: 'A balanced binary tree of 6 levels. It can be drawn without crossings.' },
-  { id: 'miserables', title: 'Les Misérables', query: 'graph=Miserables', about: 'Characters of the novel, linked when they share a chapter: a small dense network with groups.' },
-  { id: 'underground', title: 'London Underground', query: `graph=${encodeURIComponent('London Underground')}`, about: 'Stations and the tracks between them: long chains and a busy middle.' },
-  { id: 'mesh', title: 'Mesh dwt_419', query: `graph=${encodeURIComponent('HB/dwt_419')}`, about: 'A structural engineering matrix from the SuiteSparse collection: a mesh of an irregular shape.' },
-  { id: 'communities', title: 'Communities', query: `graph=${encodeURIComponent('Benchmark: communities')}`, about: 'Groups of nodes with many links inside of a group and few between them.' }
+  { id: 'grid', short: 'Grid', title: 'Grid 10 × 10', query: 'graph=grid&n=10&m=10', about: 'A mesh. Everybody knows what it should look like.' },
+  { id: 'tree', short: 'Tree', title: 'Binary tree', query: 'graph=balancedBinTree&n=6', about: 'A balanced binary tree of 6 levels. It can be drawn without crossings.' },
+  { id: 'miserables', short: 'Les Mis', title: 'Les Misérables', query: 'graph=Miserables', about: 'Characters of the novel, linked when they share a chapter: a small dense network with groups.' },
+  { id: 'underground', short: 'Tube', title: 'London Underground', query: `graph=${encodeURIComponent('London Underground')}`, about: 'Stations and the tracks between them: long chains and a busy middle.' },
+  { id: 'mesh', short: 'Mesh', title: 'Mesh dwt_419', query: `graph=${encodeURIComponent('HB/dwt_419')}`, about: 'A structural engineering matrix from the SuiteSparse collection: a mesh of an irregular shape.' },
+  { id: 'communities', short: 'Clusters', title: 'Communities', query: `graph=${encodeURIComponent('Benchmark: communities')}`, about: 'Groups of nodes with many links inside of a group and few between them.' }
 ];
 
 // Pictures of the website are drawn from whole numbers in a square of this size

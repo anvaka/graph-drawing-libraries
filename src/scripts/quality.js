@@ -90,7 +90,7 @@ const quality = {
   generated: new Date().toISOString().slice(0, 10),
   runs: RUNS,
   watchSeconds: WATCH_MS / 1000,
-  graphs: GRAPHS.map(({ id, title, query, about, nodes, links }) => ({ id, title, query, about, nodes, links: links.length })),
+  graphs: GRAPHS.map(({ id, short, title, query, about, nodes, links }) => ({ id, short, title, query, about, nodes, links: links.length })),
   libraries: {},
   // Tools that are not on the list, see scripts/quality-offline.js
   offline: previous.offline || {}

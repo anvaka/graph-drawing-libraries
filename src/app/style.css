@@ -858,25 +858,26 @@ input {
   color: var(--text);
 }
 
-/* A narrow screen scrolls the matrix sideways. A wide one must not: the heads
-   of the columns stay at the top of the window only without it. */
-@media (max-width: 859px) {
-  .matrix-scroll {
-    overflow-x: auto;
-  }
-}
-
 /* Libraries in rows, graphs in columns */
 .matrix {
   display: grid;
   grid-template-columns: minmax(132px, 200px) repeat(var(--graphs), minmax(92px, 1fr)) minmax(72px, auto);
-  min-width: 780px;
   font-size: 14px;
 }
 
-.matrix > * {
+/* The cells of a row are cells of the whole matrix */
+.matrix .row {
+  display: contents;
+}
+
+.matrix .row > *,
+.matrix .divider {
   padding: 8px 6px;
   border-bottom: 1px solid var(--border);
+}
+
+.matrix .head .short {
+  display: none;
 }
 
 .matrix .head {
@@ -939,14 +940,9 @@ input {
 .matrix .name {
   display: flex;
   align-items: center;
-  /* The names stay in place when a narrow screen scrolls the pictures */
-  position: sticky;
-  left: 0;
-  z-index: 1;
   overflow-wrap: anywhere;
   font-weight: 600;
   text-align: left;
-  background: var(--background);
 }
 
 .matrix .owner,
@@ -991,6 +987,123 @@ input {
   font-weight: 600;
   color: var(--muted);
   border-bottom-width: 2px;
+}
+
+/* A narrow screen has no room for eight columns. A row becomes a block there:
+   the name of the library and its average, and the six pictures under them. */
+@media (max-width: 859px) {
+  .matrix {
+    display: block;
+  }
+
+  .matrix .row {
+    display: grid;
+    grid-template-columns: repeat(var(--graphs), minmax(0, 1fr));
+    gap: 2px 4px;
+    padding: 10px 0 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .matrix .row > * {
+    padding: 0;
+    border: 0;
+  }
+
+  .matrix .row .name {
+    grid-column: 1 / span 4;
+    order: -2;
+  }
+
+  .matrix .row .average {
+    grid-column: span 2 / -1;
+    order: -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  /* The heads of all columns stay at the top of the window together */
+  .matrix .row.heads {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 8px 0 6px;
+    background: var(--background);
+    border-bottom-width: 2px;
+  }
+
+  .matrix .head {
+    position: static;
+    background: none;
+  }
+
+  .matrix .head:not(.name, .average) {
+    font-size: 13px;
+  }
+
+  .matrix .head small {
+    display: none;
+  }
+
+  /* A finger needs more to hit than a short word: a head takes taps around
+     it too. The heads of the graphs take them below, and the two heads over
+     them above, so that they do not take the taps of each other. */
+  .matrix .head button::before {
+    position: absolute;
+    inset: -1px -12px -10px;
+    content: '';
+  }
+
+  .matrix .head.name button::before,
+  .matrix .head.average button::before {
+    inset: -10px -12px -1px;
+  }
+
+  /* "Average" and what it is an average of, in one line */
+  .matrix .row .head.name {
+    grid-column: 1 / span 2;
+  }
+
+  .matrix .row .head.average {
+    grid-column: span 4 / -1;
+    white-space: nowrap;
+  }
+
+  .matrix .head.average small {
+    display: inline;
+    margin-left: 6px;
+  }
+
+  .matrix .cell {
+    font-size: 12px;
+  }
+
+  .matrix .cell .picture {
+    max-width: none;
+  }
+
+  .matrix .divider {
+    padding: 24px 0 8px;
+  }
+}
+
+/* The columns of a phone are too narrow for the full titles of the graphs */
+@media (max-width: 599px) {
+  .matrix .head .full {
+    display: none;
+  }
+
+  .matrix .head .short {
+    display: inline;
+  }
+
+  .matrix .head:not(.name, .average) {
+    font-size: 12px;
+  }
+
+  .matrix .cell {
+    font-size: 11px;
+  }
 }
 
 /* One graph: as many layouts in a row as fit */
