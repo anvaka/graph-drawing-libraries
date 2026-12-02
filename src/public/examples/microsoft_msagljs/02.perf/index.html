@@ -47,6 +47,14 @@
     // is shown like a map: the most important nodes and edges first, the
     // rest appears as you zoom in.
     renderer.setGraph(graph);
+
+    // where the nodes are now: the layout quality measurements ask for it
+    return function () {
+      return Array.from(graph.shallowNodes).map(function (node) {
+        var geometry = msagl.GeomNode.getGeom(node);
+        return [node.id, geometry && geometry.center.x, geometry && geometry.center.y];
+      });
+    };
   });
 </script>
 </body>

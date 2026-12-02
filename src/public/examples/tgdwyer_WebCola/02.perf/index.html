@@ -97,6 +97,13 @@ runSuite(function (ngraph) {
       element.setAttribute(name, attributes[name]);
     });
   }
+
+  // where the nodes are now: the layout quality measurements ask for it
+  return function () {
+    return Array.from(indexOf.keys()).map(function (id, index) {
+      return [id, nodes[index].x, nodes[index].y];
+    });
+  };
 });
 </script>
 </body>

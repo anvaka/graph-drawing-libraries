@@ -22,6 +22,13 @@ runSuite(function (ngraph) {
 
   var renderer = new Dracula.Renderer.Raphael('#mynetwork', g, 640, 480);
   renderer.draw();
+
+  // where the nodes are now: the layout quality measurements ask for it
+  return function () {
+    return Object.keys(g.nodes).map(function (id) {
+      return [id, g.nodes[id].layoutPosX, g.nodes[id].layoutPosY];
+    });
+  };
 })
 </script>
 </body>

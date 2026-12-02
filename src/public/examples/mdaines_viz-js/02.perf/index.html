@@ -35,12 +35,22 @@ runSuite(function (ngraph) {
     edges.push({ tail: String(link.fromId), head: String(link.toId) });
   });
 
+  var svg = null;
   Viz.instance().then(function (viz) {
     // Without options Graphviz uses its "dot" engine, which draws hierarchies.
     // Other engines are chosen with { engine: 'neato' }, see viz.engines
-    var svg = viz.renderSVGElement({ nodes: nodes, edges: edges });
+    svg = viz.renderSVGElement({ nodes: nodes, edges: edges });
     document.body.appendChild(svg);
   });
+
+  // where the nodes are now: the layout quality measurements ask for it.
+  // Graphviz draws every node as an ellipse with the name in its <title>
+  return function () {
+    return svg && Array.from(svg.querySelectorAll('g.node')).map(function (node) {
+      var ellipse = node.querySelector('ellipse');
+      return [node.querySelector('title').textContent, +ellipse.getAttribute('cx'), +ellipse.getAttribute('cy')];
+    });
+  };
 });
 </script>
 </body>

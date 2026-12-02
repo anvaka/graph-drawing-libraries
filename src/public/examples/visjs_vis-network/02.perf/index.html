@@ -63,6 +63,12 @@
       }
     };
     var network = new vis.Network(container, data, options);
+
+    // where the nodes are now: the layout quality measurements ask for it
+    return function () {
+      var at = network.getPositions();
+      return nodes.map(function (node) { return [node.id, at[node.id].x, at[node.id].y]; });
+    };
   });
 </script>
 </body>

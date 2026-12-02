@@ -54,6 +54,43 @@ test('every library was measured', () => {
   }
 });
 
+test('every library has layouts of the quality graphs', () => {
+  const quality = readJSON('quality.json');
+  assert.ok(quality.graphs.length > 0);
+  for (const graph of quality.graphs) {
+    const file = new URL(`../public/quality/${graph.id}.json`, import.meta.url);
+    assert.ok(existsSync(file), `public/quality/${graph.id}.json is missing, run "npm run quality"`);
+    const pictures = JSON.parse(readFileSync(file, 'utf8'));
+    assert.equal(pictures.links.length, graph.links * 2);
+
+    for (const { example } of libraries) {
+      const numbers = quality.libraries[example]?.[graph.id];
+      assert.ok(numbers, `${example} has no numbers for "${graph.id}", run "npm run quality -- ${example}"`);
+      // A library that made no layout says why, and has no picture
+      if (numbers.failed) continue;
+      assert.ok(numbers.stress >= 0 && numbers.stress <= 1, `${example} has a stress of ${numbers.stress} on "${graph.id}"`);
+      assert.equal(pictures.layouts[example]?.length, graph.nodes * 2, `${example} has no picture of "${graph.id}"`);
+      // When it had the layout that it ended with
+      assert.ok(numbers.ready >= 0 && numbers.ready <= quality.watchSeconds + 1, `${example} has no time of "${graph.id}"`);
+    }
+  }
+});
+
+test('tools that are not on the list have layouts and a description', () => {
+  const quality = readJSON('quality.json');
+  const tools = readJSON('offline/tools.json');
+  const known = new Set(tools.map(tool => tool.id));
+  for (const id of Object.keys(quality.offline)) {
+    assert.ok(known.has(id), `${id} is not in data/offline/tools.json`);
+  }
+  for (const tool of tools) {
+    for (const field of ['id', 'name', 'url', 'license', 'about']) {
+      assert.ok(tool[field], `${tool.id || tool.name} has no ${field} in data/offline/tools.json`);
+    }
+    assert.ok(quality.offline[tool.id], `${tool.id} is not measured, run "npm run quality:offline"`);
+  }
+});
+
 test('every library has statistics', () => {
   const known = new Set(stats.libraries.map(record => record.repo));
   for (const { repo } of libraries) {

@@ -39,6 +39,12 @@ runSuite(function (ngraph) {
       edges: edges
     }
   });
+
+  // where the nodes are now: the layout quality measurements ask for it.
+  // Alchemy draws with d3, which keeps the position next to every node
+  return function () {
+    return d3.selectAll('#mynetwork g.node').data().map(function (d) { return [d.id, d.x, d.y]; });
+  };
 });
 </script>
 </body>

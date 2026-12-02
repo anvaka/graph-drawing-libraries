@@ -43,6 +43,13 @@
       behaviors: ['drag-canvas', 'zoom-canvas', 'drag-element']
     });
     graph.render();
+
+    // where the nodes are now: the layout quality measurements ask for it
+    return function () {
+      return graph.getNodeData().map(function (node) {
+        return [node.id, node.style && node.style.x, node.style && node.style.y];
+      });
+    };
   });
 </script>
 </body>

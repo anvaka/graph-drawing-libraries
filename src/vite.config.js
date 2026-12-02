@@ -6,7 +6,7 @@ export default defineConfig({
   base: './',
   build: {
     rollupOptions: {
-      input: ['index.html', 'performance/index.html']
+      input: ['index.html', 'performance/index.html', 'quality/index.html']
     }
   }
 });

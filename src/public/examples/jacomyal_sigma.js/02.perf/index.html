@@ -44,6 +44,11 @@ runSuite(function (ngraph) {
     settings: forceAtlas2.inferSettings(graph)
   });
   layout.start();
+
+  // where the nodes are now: the layout quality measurements ask for it
+  return function () {
+    return graph.mapNodes(function (id, attributes) { return [id, attributes.x, attributes.y]; });
+  };
 });
 </script>
 </body>

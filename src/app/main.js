@@ -1,4 +1,6 @@
 import libraries, { currentExample, demoAddress, generated, measurement } from './libraries.js';
+import { measures, quality } from './qualityData.js';
+import { layoutPicture } from './picture.js';
 
 const app = document.querySelector('#app');
 
@@ -14,6 +16,16 @@ const columns = [
     numeric: true,
     hint: 'The largest graph, nodes and links together, that the library drew in our measurements without freezing the tab'
   },
+  {
+    key: 'layoutError',
+    title: 'Distance error',
+    label: 'Distance error of its layouts',
+    unit: 'less is better',
+    numeric: true,
+    // The best layouts first
+    ascending: true,
+    hint: 'How far the distances in the layouts of the library are from the distances in the graph, on average over the graphs that we measured'
+  },
   { key: 'stars', title: 'Stars', numeric: true },
   { key: 'forks', title: 'Forks', numeric: true },
   { key: 'created', title: 'Created', date: true },
@@ -26,6 +38,7 @@ const monthFormat = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'sho
 const dayFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long' });
 const numberFormat = new Intl.NumberFormat('en');
 const compactFormat = new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 2 });
+const percentFormat = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 0 });
 // The meters of the "Largest graph" column are logarithmic: they start at
 // a thousand nodes and links, and are full at the largest graph of the measurements
 const METER_FROM = 1000;
@@ -78,9 +91,11 @@ function renderAll() {
       'Missing a library? ',
       h('a', { href: 'https://github.com/anvaka/graph-drawing-libraries/issues' }, 'Open an issue'), '.'
     ),
+    qualityTeaser(),
     h('p', { className: 'note' },
       '"Largest graph" is how large a graph, nodes and links together, a library drew before it froze the tab: ',
-      h('a', { href: '#measurements' }, 'how we measured it'), '.'
+      h('a', { href: '#measurements' }, 'how we measured it'), '. ',
+      '"Distance error" is how far the distances in its layouts are from the distances in the graph.'
     ),
     h('div', { className: 'sort-picker' }, h('label', {}, 'Sort by ', picker), direction),
     h('div', { className: 'table-scroll' },
@@ -92,14 +107,16 @@ function renderAll() {
       ` without freezing the tab for ${measurement.frozenMs / 1000} seconds. `,
       `They were made in Chrome on a computer slowed down ${measurement.slowdown} times, with square grids of up to `,
       `${numberFormat.format(largestMeasured)} nodes and links and with graphs of the performance test: a plus is a library that never froze the tab. `,
-      'It is about the demos of this website, and says nothing about how good a layout is.'
+      'It is about the demos of this website, and says nothing about how good a layout is: ',
+      h('a', { href: 'quality/' }, 'layout quality'), ' is measured on its own.'
     ),
     h('p', { className: 'note' }, `GitHub statistics were collected on ${dayFormat.format(new Date(generated))}.`)
   );
 
   function sortBy(column) {
-    // Names read best A to Z, numbers and dates are more useful largest first
-    sort.descending = sort.key === column.key ? !sort.descending : Boolean(column.numeric || column.date);
+    // Names read best A to Z, numbers and dates are more useful largest first,
+    // unless a small number is the good one
+    sort.descending = sort.key === column.key ? !sort.descending : Boolean(column.numeric || column.date) && !column.ascending;
     sort.key = column.key;
     rememberSort();
     update();
@@ -116,6 +133,40 @@ function renderAll() {
     });
     body.replaceChildren(...[...libraries].sort(compare).map(renderRow));
   }
+}
+
+/**
+ * A link to the page about layout quality that shows what is there: the grid
+ * as some of the libraries lay it out, from the best layout to the worst.
+ */
+function qualityTeaser() {
+  const SHOWN = 8;
+  const graph = quality.graphs.find(candidate => candidate.id === 'grid');
+  if (!graph) return null;
+
+  const error = measures[0];
+  const ranked = libraries
+    .map(library => ({ library, numbers: quality.libraries[library.example]?.[graph.id] }))
+    .filter(({ numbers }) => numbers && numbers.stress != null)
+    .sort((a, b) => error.value(a.numbers) - error.value(b.numbers));
+  // Nobody is picked by hand: every third library of the ranking
+  const step = Math.ceil(ranked.length / SHOWN);
+  const shown = ranked.filter((_, index) => index % step === 0);
+  if (shown.length < 2) return null;
+
+  const layouts = fetch(`quality/${graph.id}.json`).then(response => (response.ok ? response.json() : {}));
+  // To the page as it opens: all graphs at once, where the screen has room for them
+  return h('a', { className: 'teaser', href: 'quality/' },
+    h('span', { className: 'teaser-text' },
+      h('strong', {}, 'Layout quality'),
+      `The same grid of ${graph.nodes} nodes, as different libraries lay it out. The number is the distance error: less is better.`,
+      h('span', { className: 'more' }, 'All libraries on all graphs →')
+    ),
+    h('span', { className: 'teaser-pictures' }, shown.map(({ library, numbers }) => h('span', {},
+      layoutPicture(layouts.then(file => ({ positions: file.layouts?.[library.example], links: file.links }))),
+      h('span', {}, library.name.split('/').pop()), h('span', {}, error.format(error.value(numbers)))
+    )))
+  );
 }
 
 function rememberedSort() {
@@ -161,6 +212,9 @@ function renderCell(library, column) {
   if (column.key === 'name') return libraryCell(library);
   if (value == null) return h('td', { className: column.numeric ? 'numeric' : '' }, '—');
   if (column.key === 'responsive') return responsiveCell(library);
+  if (column.key === 'layoutError') {
+    return h('td', { className: 'numeric', title: column.hint }, h('a', { href: 'quality/' }, percentFormat.format(value)));
+  }
   if (column.numeric) return h('td', { className: 'numeric' }, numberFormat.format(value));
   if (column.date) {
     const date = new Date(value);

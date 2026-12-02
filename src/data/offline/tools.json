@@ -1,0 +1,37 @@
+[
+  {
+    "id": "graphviz-neato",
+    "name": "Graphviz neato",
+    "url": "https://graphviz.org/docs/layouts/neato/",
+    "license": "EPL-2.0",
+    "about": "A command line tool. Stress majorization: it looks for the layout with the least stress."
+  },
+  {
+    "id": "graphviz-fdp",
+    "name": "Graphviz fdp",
+    "url": "https://graphviz.org/docs/layouts/fdp/",
+    "license": "EPL-2.0",
+    "about": "A command line tool. Springs and repulsion (Fruchterman and Reingold)."
+  },
+  {
+    "id": "graphviz-sfdp",
+    "name": "Graphviz sfdp",
+    "url": "https://graphviz.org/docs/layouts/sfdp/",
+    "license": "EPL-2.0",
+    "about": "A command line tool. A multilevel version of fdp for large graphs."
+  },
+  {
+    "id": "networkx-spring",
+    "name": "NetworkX spring_layout",
+    "url": "https://networkx.org/documentation/stable/reference/generated/networkx.drawing.layout.spring_layout.html",
+    "license": "BSD-3-Clause",
+    "about": "A Python library. Springs and repulsion (Fruchterman and Reingold)."
+  },
+  {
+    "id": "networkx-kamada-kawai",
+    "name": "NetworkX kamada_kawai_layout",
+    "url": "https://networkx.org/documentation/stable/reference/generated/networkx.drawing.layout.kamada_kawai_layout.html",
+    "license": "BSD-3-Clause",
+    "about": "A Python library. The layout of Kamada and Kawai, which minimizes stress."
+  }
+]
