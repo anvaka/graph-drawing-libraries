@@ -3,11 +3,13 @@
  * produced by `npm run quality`), and how its numbers are shown.
  */
 import quality from '../data/quality.json';
+import { placeOf } from './layoutQuality.js';
 
 export { quality };
 
 const percent = new Intl.NumberFormat('en', { style: 'percent', maximumFractionDigits: 0 });
 const whole = new Intl.NumberFormat('en', { maximumFractionDigits: 0 });
+const tenths = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 /**
  * The numbers of a layout: `value` takes them from a record of quality.json,
@@ -52,6 +54,34 @@ export const measures = [
     about: 'For a node with k neighbors, how many of the k nodes that are the closest to it in the picture are its neighbors in the graph. It is 100% when every node has its neighbors, and nobody else, next to it.'
   }
 ];
+
+// The place of every layout among the layouts of the libraries of the list,
+// by every number above, averaged over the numbers that the layout has
+const ranks = new Map();
+for (const graph of quality.graphs) {
+  const ofLibraries = Object.values(quality.libraries).map(numbers => numbers[graph.id]).filter(record => record && !record.failed);
+  const everybody = [...Object.values(quality.libraries), ...Object.values(quality.offline || {})];
+  for (const record of everybody.map(numbers => numbers[graph.id])) {
+    if (!record || record.failed) continue;
+    const places = measures.filter(measure => measure.value(record) != null).map(measure => placeOf(
+      measure.value(record),
+      // A tool that is not on the list gets the place it would have among the libraries
+      ofLibraries.filter(other => other !== record).map(other => measure.value(other)),
+      measure.better === 'less'
+    ));
+    ranks.set(record, places.reduce((sum, place) => sum + place, 0) / places.length);
+  }
+}
+
+measures.push({
+  key: 'rank',
+  title: 'Overall rank',
+  better: 'less',
+  brief: `Overall rank is the place of a layout among the layouts of the ${Object.keys(quality.libraries).length} libraries, averaged over the other ${measures.length} numbers. 1 is a layout that is the best by every one of them.`,
+  value: numbers => ranks.get(numbers),
+  format: value => tenths.format(value),
+  about: `For every graph and every number above, the layouts of the libraries of the list are put in order, the best first. This is the average place of a layout over the ${measures.length} numbers: 1 is a layout that is the best by all of them. Equal layouts share a place. A layout in space has no crossings and is ranked by the other numbers, and a tool that is not on the list gets the place it would have among the libraries. Every number counts as much as the others. That is a choice of ours: you may care about one of them more.`
+});
 
 /**
  * The distance error of a library, averaged over the graphs. Undefined when

@@ -105,6 +105,22 @@ export function measureLayout(graph, reported) {
 }
 
 /**
+ * The place of a number among the numbers of the others, 1 for the best one.
+ * Equal numbers share their places: two best ones are both at 1.5. Missing
+ * numbers (null) take no place.
+ */
+export function placeOf(value, others, lessIsBetter = true) {
+  let better = 0;
+  let same = 0;
+  for (const other of others) {
+    if (other == null) continue;
+    if (other === value) same++;
+    else if (other < value === lessIsBetter) better++;
+  }
+  return better + 1 + same / 2;
+}
+
+/**
  * The graph that the numbers are about: nodes are numbered in the order of
  * `ids`, a link between two nodes is kept once, and loops are dropped.
  * `links` are pairs of ids.

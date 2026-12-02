@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { crossings, isConnected, lengthSpread, measureLayout, neighborsKept, simpleGraph, stress } from '../app/layoutQuality.js';
+import { crossings, isConnected, lengthSpread, measureLayout, neighborsKept, placeOf, simpleGraph, stress } from '../app/layoutQuality.js';
 
 const close = (actual, expected, message) => assert.ok(Math.abs(actual - expected) < 1e-9, `${message || ''} ${actual} is not ${expected}`);
 
@@ -87,6 +87,17 @@ test('a 10 x 10 grid drawn as a grid is close to perfect', () => {
   assert.equal(numbers.crossings, 0);
   close(numbers.lengthSpread, 0);
   close(numbers.neighborsKept, 1);
+});
+
+test('placeOf says where a number is among the others, and equal numbers share places', () => {
+  assert.equal(placeOf(3, [5, 4, null, 9]), 1);
+  assert.equal(placeOf(5, [3, 4, 9]), 3);
+  // Two best ones take the places 1 and 2
+  assert.equal(placeOf(0, [0, 7]), 1.5);
+  assert.equal(placeOf(0, [0, 0, 7]), 2);
+  // When more is better
+  assert.equal(placeOf(0.9, [0.5, 0.95, 0.2], false), 2);
+  assert.equal(placeOf(1, []), 1);
 });
 
 test('simpleGraph keeps one link between two nodes and drops loops', () => {
