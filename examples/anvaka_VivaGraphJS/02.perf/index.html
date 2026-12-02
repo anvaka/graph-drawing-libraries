@@ -28,6 +28,16 @@
     var background = function () { return light.matches ? '#ffffff' : '#0e1624'; };
     var viva = Viva.render(graph, { background: background() });
     light.addEventListener('change', function () { viva.setBackground(background()); });
+
+    // where the nodes are now: the layout quality measurements ask for it
+    return function () {
+      var positions = [];
+      graph.forEachNode(function (node) {
+        var at = viva.layout.getNodePosition(node.id);
+        positions.push([node.id, at.x, at.y]);
+      });
+      return positions;
+    };
   });
 </script>
 </body>

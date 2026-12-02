@@ -44,6 +44,15 @@
         links: links
       }]
     });
+
+    // where the nodes are now: the layout quality measurements ask for it
+    return function () {
+      var data = chart.getModel().getSeriesByIndex(0).getData();
+      return nodes.map(function (node, index) {
+        var at = data.getItemLayout(index) || [];
+        return [node.id, at[0], at[1]];
+      });
+    };
   });
 </script>
 </body>

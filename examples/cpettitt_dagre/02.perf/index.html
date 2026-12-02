@@ -94,6 +94,11 @@ runSuite(function (ngraph) {
     });
     return parent.appendChild(element);
   }
+
+  // where the nodes are now: the layout quality measurements ask for it
+  return function () {
+    return g.nodes().map(function (id) { return [id, g.node(id).x, g.node(id).y]; });
+  };
 });
 </script>
 </body>

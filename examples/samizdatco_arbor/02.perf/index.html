@@ -33,6 +33,13 @@ runSuite(function (ngraph) {
     nodes: nodes,
     edges: edges
   });
+
+  // where the nodes are now: the layout quality measurements ask for it
+  return function () {
+    var positions = [];
+    sys.eachNode(function (node) { positions.push([node.name, node.p.x, node.p.y]); });
+    return positions;
+  };
 });
 </script>
 </body>
