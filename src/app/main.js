@@ -155,7 +155,8 @@ function qualityTeaser() {
   if (shown.length < 2) return null;
 
   const layouts = fetch(`quality/${graph.id}.json`).then(response => (response.ok ? response.json() : {}));
-  return h('a', { className: 'teaser', href: `quality/?graph=${graph.id}` },
+  // To the page as it opens: all graphs at once, where the screen has room for them
+  return h('a', { className: 'teaser', href: 'quality/' },
     h('span', { className: 'teaser-text' },
       h('strong', {}, 'Layout quality'),
       `The same grid of ${graph.nodes} nodes, as different libraries lay it out. The number is the distance error: less is better.`,
