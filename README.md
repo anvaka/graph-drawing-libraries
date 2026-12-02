@@ -114,7 +114,8 @@ npm run build   # production version in src/dist
   `runSuite`). `app/layoutQuality.js` turns positions into numbers: stress, crossings, the
   spread of link lengths, and how many neighbors a node keeps next to it. The numbers go to
   `data/quality.json`, the positions of the median run to `public/quality`, and the page draws
-  its pictures from them.
+  its pictures from them. While a library works, its layout is measured four times a second:
+  this gives the time after which the layout stayed as good as it ended.
 * [data/offline](src/data/offline) has layouts of tools that are not on the list, because they
   do not run in a browser or we cannot keep a copy of them. They get the same numbers and
   pictures from the positions of their nodes alone.

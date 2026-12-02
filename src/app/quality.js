@@ -185,7 +185,7 @@ function cardsOf(graph, measure) {
           ]))
           : element('p', { className: 'note' }, numbers ? `No layout: ${numbers.failed}.` : 'Not measured.'),
         numbers && numbers.settled === false
-          ? element('p', { className: 'note' }, `Still moving after ${quality.watchSeconds} seconds.`) : ''
+          ? element('p', { className: 'note' }, `Still ${numbers.improving ? 'getting better' : 'moving'} after ${quality.watchSeconds} seconds.`) : ''
       );
     })));
   }
@@ -219,7 +219,7 @@ function valueOf(numbers, measure) {
   if (!numbers) return '—';
   if (numbers.failed) return 'no layout';
   const value = measure.value(numbers);
-  return value == null ? 'in space' : measure.format(value);
+  return value == null ? measure.missing || '—' : measure.format(value);
 }
 
 // The average over all graphs, when the library has a number for every one

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "runs": 3,
   "watchSeconds": 30,
   "graphs": [
@@ -61,6 +61,8 @@
         "neighborsKept": 0.4592,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.175,
           0.175,
@@ -74,6 +76,8 @@
         "neighborsKept": 0.2362,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.1997,
           0.1997,
@@ -87,6 +91,8 @@
         "neighborsKept": 0.498,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.1403,
           0.1403,
@@ -100,6 +106,8 @@
         "neighborsKept": 0.4533,
         "seconds": 4,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
           0.2106,
           0.2106,
@@ -113,6 +121,8 @@
         "neighborsKept": 0.4405,
         "seconds": 4,
         "settled": true,
+        "ready": 0.6,
+        "improving": false,
         "stresses": [
           0.159,
           0.159,
@@ -126,6 +136,8 @@
         "neighborsKept": 0.1712,
         "seconds": 4,
         "settled": true,
+        "ready": 0.6,
+        "improving": false,
         "stresses": [
           0.1665,
           0.1665,
@@ -141,6 +153,8 @@
         "neighborsKept": 1,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.0172,
           0.0172,
@@ -154,6 +168,8 @@
         "neighborsKept": 0.4646,
         "seconds": 6,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.0883,
           0.0883,
@@ -167,6 +183,8 @@
         "neighborsKept": 0.4245,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.1063,
           0.1063,
@@ -177,9 +195,11 @@
         "stress": 0.046,
         "crossings": 14,
         "lengthSpread": 0.1956,
-        "neighborsKept": 0.8002,
+        "neighborsKept": 0.7994,
         "seconds": 6,
         "settled": true,
+        "ready": 0.7,
+        "improving": false,
         "stresses": [
           0.046,
           0.046,
@@ -193,6 +213,8 @@
         "neighborsKept": 0.693,
         "seconds": 4,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
           0.0206,
           0.0206,
@@ -204,8 +226,10 @@
         "crossings": 29661,
         "lengthSpread": 0.4879,
         "neighborsKept": 0.104,
-        "seconds": 4,
+        "seconds": 5,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
           0.1498,
           0.1498,
@@ -215,241 +239,277 @@
     },
     "apache_echarts": {
       "grid": {
-        "stress": 0.1165,
-        "crossings": 87,
-        "lengthSpread": 0.1728,
-        "neighborsKept": 0.435,
+        "stress": 0.0292,
+        "crossings": 0,
+        "lengthSpread": 0.0884,
+        "neighborsKept": 0.8875,
         "seconds": 12,
         "settled": true,
+        "ready": 5.1,
+        "improving": false,
         "stresses": [
-          0.0249,
-          0.1257,
-          0.1165
+          0.0321,
+          0.0291,
+          0.0292
         ]
       },
       "tree": {
-        "stress": 0.1553,
-        "crossings": 31,
-        "lengthSpread": 0.2062,
-        "neighborsKept": 0.2743,
+        "stress": 0.1366,
+        "crossings": 22,
+        "lengthSpread": 0.1896,
+        "neighborsKept": 0.332,
         "seconds": 12,
         "settled": true,
+        "ready": 2.8,
+        "improving": false,
         "stresses": [
-          0.1553,
-          0.1606,
-          0.1436
+          0.1349,
+          0.1808,
+          0.1366
         ]
       },
       "miserables": {
-        "stress": 0.1023,
-        "crossings": 1017,
-        "lengthSpread": 0.4088,
-        "neighborsKept": 0.4086,
+        "stress": 0.101,
+        "crossings": 984,
+        "lengthSpread": 0.4069,
+        "neighborsKept": 0.4308,
         "seconds": 12,
         "settled": true,
+        "ready": 1.8,
+        "improving": false,
         "stresses": [
-          0.1046,
-          0.1023,
-          0.0969
+          0.1052,
+          0.101,
+          0.096
         ]
       },
       "underground": {
-        "stress": 0.2012,
-        "crossings": 128,
-        "lengthSpread": 0.2897,
-        "neighborsKept": 0.3203,
+        "stress": 0.1875,
+        "crossings": 133,
+        "lengthSpread": 0.2383,
+        "neighborsKept": 0.2972,
         "seconds": 12,
         "settled": true,
+        "ready": 2.7,
+        "improving": false,
         "stresses": [
-          0.1974,
-          0.2012,
-          0.2175
+          0.1674,
+          0.2003,
+          0.1875
         ]
       },
       "mesh": {
-        "stress": 0.0887,
-        "crossings": 2991,
-        "lengthSpread": 0.3861,
-        "neighborsKept": 0.591,
-        "seconds": 11,
+        "stress": 0.0645,
+        "crossings": 3335,
+        "lengthSpread": 0.36,
+        "neighborsKept": 0.565,
+        "seconds": 12,
         "settled": true,
+        "ready": 3.7,
+        "improving": false,
         "stresses": [
-          0.0351,
-          0.0887,
-          0.1071
+          0.0598,
+          0.0645,
+          0.0866
         ]
       },
       "communities": {
-        "stress": 0.1566,
-        "crossings": 31409,
-        "lengthSpread": 0.5638,
-        "neighborsKept": 0.1167,
+        "stress": 0.1511,
+        "crossings": 29578,
+        "lengthSpread": 0.5641,
+        "neighborsKept": 0.1283,
         "seconds": 12,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
-          0.1513,
-          0.1571,
-          0.1566
+          0.1511,
+          0.1519,
+          0.1506
         ]
       }
     },
     "cosmosgl_graph": {
       "grid": {
-        "stress": 0.0345,
-        "crossings": 6,
-        "lengthSpread": 0.0702,
-        "neighborsKept": 0.7967,
-        "seconds": 25,
-        "settled": true,
+        "stress": 0.0337,
+        "crossings": 7,
+        "lengthSpread": 0.0734,
+        "neighborsKept": 0.7892,
+        "seconds": 30,
+        "settled": false,
+        "ready": 8.9,
+        "improving": false,
         "stresses": [
-          0.0345,
-          0.0327,
-          0.0404
+          0.0352,
+          0.0325,
+          0.0337
         ]
       },
       "tree": {
-        "stress": 0.134,
-        "crossings": 22,
-        "lengthSpread": 0.1353,
-        "neighborsKept": 0.2336,
+        "stress": 0.1308,
+        "crossings": 13,
+        "lengthSpread": 0.109,
+        "neighborsKept": 0.2507,
         "seconds": 30,
         "settled": false,
+        "ready": 3.6,
+        "improving": false,
         "stresses": [
-          0.134,
-          0.1167,
-          0.1379
+          0.1116,
+          0.1374,
+          0.1308
         ]
       },
       "miserables": {
         "stress": 0.1009,
-        "crossings": 895,
-        "lengthSpread": 0.3962,
-        "neighborsKept": 0.3888,
+        "crossings": 904,
+        "lengthSpread": 0.3935,
+        "neighborsKept": 0.3718,
         "seconds": 30,
         "settled": false,
+        "ready": 5.8,
+        "improving": false,
         "stresses": [
-          0.1019,
+          0.0997,
           0.1009,
-          0.0965
+          0.114
         ]
       },
       "underground": {
-        "stress": 0.1542,
-        "crossings": 86,
-        "lengthSpread": 0.1619,
-        "neighborsKept": 0.3335,
+        "stress": 0.1649,
+        "crossings": 99,
+        "lengthSpread": 0.1659,
+        "neighborsKept": 0.3444,
         "seconds": 30,
         "settled": false,
+        "ready": 6.8,
+        "improving": false,
         "stresses": [
-          0.1392,
-          0.1854,
-          0.1542
+          0.1469,
+          0.1649,
+          0.1673
         ]
       },
       "mesh": {
-        "stress": 0.0385,
-        "crossings": 2521,
-        "lengthSpread": 0.3635,
-        "neighborsKept": 0.6393,
-        "seconds": 30,
-        "settled": false,
+        "stress": 0.1006,
+        "crossings": 3066,
+        "lengthSpread": 0.3941,
+        "neighborsKept": 0.5762,
+        "seconds": 28,
+        "settled": true,
+        "ready": 13.7,
+        "improving": false,
         "stresses": [
-          0.0381,
-          0.0385,
-          0.1123
+          0.1006,
+          0.1077,
+          0.0498
         ]
       },
       "communities": {
-        "stress": 0.1525,
-        "crossings": 32763,
-        "lengthSpread": 0.5027,
-        "neighborsKept": 0.1025,
+        "stress": 0.153,
+        "crossings": 32504,
+        "lengthSpread": 0.5058,
+        "neighborsKept": 0.1157,
         "seconds": 30,
         "settled": false,
+        "ready": 4.8,
+        "improving": false,
         "stresses": [
-          0.1573,
-          0.1517,
-          0.1525
+          0.1551,
+          0.1522,
+          0.153
         ]
       }
     },
     "cytoscape_cytoscape.js": {
       "grid": {
-        "stress": 0.0166,
-        "crossings": 0,
-        "lengthSpread": 0.0194,
-        "neighborsKept": 1,
-        "seconds": 5,
+        "stress": 0.0534,
+        "crossings": 29,
+        "lengthSpread": 0.1188,
+        "neighborsKept": 0.7492,
+        "seconds": 4,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
-          0.0198,
-          0.0166,
-          0.0165
+          0.0188,
+          0.0801,
+          0.0534
         ]
       },
       "tree": {
-        "stress": 0.1209,
-        "crossings": 14,
-        "lengthSpread": 0.1583,
-        "neighborsKept": 0.3018,
+        "stress": 0.1282,
+        "crossings": 20,
+        "lengthSpread": 0.1704,
+        "neighborsKept": 0.2625,
         "seconds": 5,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
-          0.1209,
-          0.1141,
-          0.1382
+          0.1282,
+          0.1354,
+          0.1274
         ]
       },
       "miserables": {
-        "stress": 0.1052,
-        "crossings": 950,
-        "lengthSpread": 0.3818,
-        "neighborsKept": 0.391,
+        "stress": 0.106,
+        "crossings": 991,
+        "lengthSpread": 0.3929,
+        "neighborsKept": 0.3822,
         "seconds": 5,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
-          0.1068,
-          0.0971,
-          0.1052
+          0.1003,
+          0.1119,
+          0.106
         ]
       },
       "underground": {
-        "stress": 0.1464,
-        "crossings": 91,
-        "lengthSpread": 0.2318,
-        "neighborsKept": 0.4596,
+        "stress": 0.1378,
+        "crossings": 105,
+        "lengthSpread": 0.22,
+        "neighborsKept": 0.4641,
         "seconds": 5,
         "settled": true,
+        "ready": 0.7,
+        "improving": false,
         "stresses": [
-          0.1464,
-          0.1401,
-          0.1573
+          0.1378,
+          0.1363,
+          0.1636
         ]
       },
       "mesh": {
-        "stress": 0.097,
-        "crossings": 3829,
-        "lengthSpread": 0.3315,
-        "neighborsKept": 0.4586,
+        "stress": 0.1585,
+        "crossings": 4888,
+        "lengthSpread": 0.3587,
+        "neighborsKept": 0.4218,
         "seconds": 6,
         "settled": true,
+        "ready": 1.5,
+        "improving": true,
         "stresses": [
-          0.1316,
-          0.097,
-          0.0435
+          0.115,
+          0.166,
+          0.1585
         ]
       },
       "communities": {
-        "stress": 0.1515,
-        "crossings": 35754,
-        "lengthSpread": 0.3971,
-        "neighborsKept": 0.106,
+        "stress": 0.1521,
+        "crossings": 36923,
+        "lengthSpread": 0.3939,
+        "neighborsKept": 0.101,
         "seconds": 6,
         "settled": true,
+        "ready": 1.1,
+        "improving": true,
         "stresses": [
-          0.1489,
-          0.1525,
-          0.1515
+          0.1585,
+          0.1509,
+          0.1521
         ]
       }
     },
@@ -461,6 +521,8 @@
         "neighborsKept": 0.3658,
         "seconds": 8,
         "settled": true,
+        "ready": 2,
+        "improving": false,
         "stresses": [
           0.2103,
           0.2103,
@@ -474,6 +536,8 @@
         "neighborsKept": 0.3898,
         "seconds": 8,
         "settled": true,
+        "ready": 1.5,
+        "improving": false,
         "stresses": [
           0.1839,
           0.1839,
@@ -487,6 +551,8 @@
         "neighborsKept": 0.5163,
         "seconds": 8,
         "settled": true,
+        "ready": 1,
+        "improving": false,
         "stresses": [
           0.1186,
           0.1186,
@@ -498,8 +564,10 @@
         "crossings": 185,
         "lengthSpread": 0.4442,
         "neighborsKept": 0.3803,
-        "seconds": 7,
+        "seconds": 8,
         "settled": true,
+        "ready": 1.4,
+        "improving": false,
         "stresses": [
           0.2359,
           0.2359,
@@ -511,8 +579,10 @@
         "crossings": 5700,
         "lengthSpread": 0.5118,
         "neighborsKept": 0.4373,
-        "seconds": 7,
+        "seconds": 8,
         "settled": true,
+        "ready": 1.5,
+        "improving": false,
         "stresses": [
           0.1872,
           0.1872,
@@ -526,6 +596,8 @@
         "neighborsKept": 0.194,
         "seconds": 7,
         "settled": true,
+        "ready": 0.7,
+        "improving": false,
         "stresses": [
           0.1598,
           0.1598,
@@ -541,6 +613,8 @@
         "neighborsKept": 0.6267,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.0923,
           0.0923,
@@ -554,6 +628,8 @@
         "neighborsKept": 0.357,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.2794,
           0.2794,
@@ -567,6 +643,8 @@
         "neighborsKept": 0.3697,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.3149,
           0.3149,
@@ -577,9 +655,11 @@
         "stress": 0.3845,
         "crossings": 194,
         "lengthSpread": 1.9141,
-        "neighborsKept": 0.7293,
+        "neighborsKept": 0.7302,
         "seconds": 4,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
           0.3845,
           0.3845,
@@ -590,9 +670,11 @@
         "stress": 0.4321,
         "crossings": 15524,
         "lengthSpread": 1.1477,
-        "neighborsKept": 0.2813,
+        "neighborsKept": 0.281,
         "seconds": 4,
         "settled": true,
+        "ready": 1.3,
+        "improving": false,
         "stresses": [
           0.4321,
           0.4321,
@@ -606,6 +688,8 @@
         "neighborsKept": 0.1295,
         "seconds": 4,
         "settled": true,
+        "ready": 1.3,
+        "improving": false,
         "stresses": [
           0.3557,
           0.3557,
@@ -615,81 +699,93 @@
     },
     "dhotson_springy": {
       "grid": {
-        "stress": 0.0177,
-        "crossings": 0,
-        "lengthSpread": 0.0872,
-        "neighborsKept": 1,
-        "seconds": 8,
+        "stress": 0.114,
+        "crossings": 65,
+        "lengthSpread": 0.3441,
+        "neighborsKept": 0.8083,
+        "seconds": 17,
         "settled": true,
+        "ready": 1.5,
+        "improving": false,
         "stresses": [
           0.0177,
-          0.0177,
-          0.0177
+          0.1164,
+          0.114
         ]
       },
       "tree": {
-        "stress": 0.1352,
-        "crossings": 7,
-        "lengthSpread": 0.3892,
-        "neighborsKept": 0.8307,
+        "stress": 0.1363,
+        "crossings": 5,
+        "lengthSpread": 0.381,
+        "neighborsKept": 0.8491,
         "seconds": 30,
         "settled": false,
+        "ready": 7.6,
+        "improving": false,
         "stresses": [
-          0.1417,
-          0.1352,
-          0.1328
+          0.1363,
+          0.1404,
+          0.1291
         ]
       },
       "miserables": {
-        "stress": 0.9665,
-        "crossings": 1001,
-        "lengthSpread": 2.459,
-        "neighborsKept": 0.4572,
+        "stress": 0.9719,
+        "crossings": 846,
+        "lengthSpread": 2.4609,
+        "neighborsKept": 0.5532,
         "seconds": 30,
         "settled": false,
+        "ready": 2,
+        "improving": false,
         "stresses": [
           0.967,
-          0.9415,
-          0.9665
+          0.9719,
+          0.9719
         ]
       },
       "underground": {
-        "stress": 0.1531,
-        "crossings": 65,
-        "lengthSpread": 0.3501,
-        "neighborsKept": 0.6708,
+        "stress": 0.1333,
+        "crossings": 46,
+        "lengthSpread": 0.3333,
+        "neighborsKept": 0.7195,
         "seconds": 30,
         "settled": false,
+        "ready": 8.6,
+        "improving": false,
         "stresses": [
-          0.1531,
-          0.1745,
-          0.1395
+          0.138,
+          0.1081,
+          0.1333
         ]
       },
       "mesh": {
-        "stress": 0.0549,
-        "crossings": 2663,
-        "lengthSpread": 0.4364,
-        "neighborsKept": 0.6504,
-        "seconds": 30,
-        "settled": false,
+        "stress": 0.0191,
+        "crossings": 2050,
+        "lengthSpread": 0.3474,
+        "neighborsKept": 0.7217,
+        "seconds": 16,
+        "settled": true,
+        "ready": 6.9,
+        "improving": false,
         "stresses": [
           0.0191,
-          0.0654,
-          0.0549
+          0.0191,
+          0.0652
         ]
       },
       "communities": {
-        "stress": 0.2029,
-        "crossings": 53261,
-        "lengthSpread": 0.6421,
-        "neighborsKept": 0.1016,
+        "stress": 0.2168,
+        "crossings": 59251,
+        "lengthSpread": 0.7046,
+        "neighborsKept": 0.1056,
         "seconds": 30,
         "settled": false,
+        "ready": 30.4,
+        "improving": false,
         "stresses": [
-          0.1968,
-          0.2029,
-          0.2045
+          0.2168,
+          0.2095,
+          0.289
         ]
       }
     },
@@ -699,237 +795,273 @@
         "crossings": 0,
         "lengthSpread": 0.2944,
         "neighborsKept": 0.9233,
-        "seconds": 18,
+        "seconds": 11,
         "settled": true,
+        "ready": 3.9,
+        "improving": false,
         "stresses": [
           0.0303,
           0.0303,
-          0.1354
+          0.0303
         ]
       },
       "tree": {
-        "stress": 0.1395,
+        "stress": 0.162,
         "crossings": 1,
-        "lengthSpread": 0.9498,
-        "neighborsKept": 0.3517,
+        "lengthSpread": 0.9512,
+        "neighborsKept": 0.3333,
         "seconds": 20,
         "settled": true,
+        "ready": 15.5,
+        "improving": false,
         "stresses": [
-          0.1633,
-          0.1337,
-          0.1395
+          0.1625,
+          0.1552,
+          0.162
         ]
       },
       "miserables": {
-        "stress": 0.1549,
-        "crossings": 746,
-        "lengthSpread": 0.6973,
-        "neighborsKept": 0.5714,
-        "seconds": 16,
+        "stress": 0.1491,
+        "crossings": 787,
+        "lengthSpread": 0.6983,
+        "neighborsKept": 0.5422,
+        "seconds": 20,
         "settled": true,
+        "ready": 3.9,
+        "improving": false,
         "stresses": [
-          0.1596,
-          0.1474,
-          0.1549
+          0.1546,
+          0.1491,
+          0.144
         ]
       },
       "underground": {
-        "stress": 0.0928,
-        "crossings": 30,
-        "lengthSpread": 0.5495,
-        "neighborsKept": 0.6853,
+        "stress": 0.1031,
+        "crossings": 25,
+        "lengthSpread": 0.5421,
+        "neighborsKept": 0.7293,
         "seconds": 20,
         "settled": true,
+        "ready": 14.2,
+        "improving": false,
         "stresses": [
-          0.1195,
-          0.0928,
-          0.0914
+          0.127,
+          0.0922,
+          0.1031
         ]
       },
       "mesh": {
-        "stress": 0.0523,
-        "crossings": 2230,
-        "lengthSpread": 0.5682,
-        "neighborsKept": 0.6481,
+        "stress": 0.0518,
+        "crossings": 2231,
+        "lengthSpread": 0.567,
+        "neighborsKept": 0.6489,
         "seconds": 20,
         "settled": true,
+        "ready": 13.9,
+        "improving": false,
         "stresses": [
-          0.0522,
-          0.0523,
-          0.0943
+          0.0921,
+          0.0518,
+          0.0507
         ]
       },
       "communities": {
-        "stress": 0.1655,
-        "crossings": 26829,
-        "lengthSpread": 0.7838,
-        "neighborsKept": 0.2021,
+        "stress": 0.1645,
+        "crossings": 25990,
+        "lengthSpread": 0.7939,
+        "neighborsKept": 0.2186,
         "seconds": 11,
         "settled": true,
+        "ready": 2.8,
+        "improving": false,
         "stresses": [
-          0.1655,
-          0.1636,
-          0.1742
+          0.1733,
+          0.1645,
+          0.1643
         ]
       }
     },
     "fkling_JSNetworkX": {
       "grid": {
-        "stress": 0.1425,
-        "crossings": 137,
-        "lengthSpread": 0.1404,
-        "neighborsKept": 0.3417,
+        "stress": 0.1359,
+        "crossings": 95,
+        "lengthSpread": 0.1641,
+        "neighborsKept": 0.4167,
         "seconds": 9,
         "settled": true,
+        "ready": 2.8,
+        "improving": false,
         "stresses": [
-          0.1591,
-          0.1425,
-          0.1305
+          0.1046,
+          0.1711,
+          0.1359
         ]
       },
       "tree": {
-        "stress": 0.1573,
+        "stress": 0.1599,
         "crossings": 41,
-        "lengthSpread": 0.1364,
-        "neighborsKept": 0.1155,
+        "lengthSpread": 0.1583,
+        "neighborsKept": 0.1234,
         "seconds": 9,
         "settled": true,
+        "ready": 3.3,
+        "improving": false,
         "stresses": [
-          0.1323,
-          0.1573,
-          0.1699
+          0.1599,
+          0.1448,
+          0.1705
         ]
       },
       "miserables": {
-        "stress": 0.1029,
-        "crossings": 1406,
-        "lengthSpread": 0.3191,
-        "neighborsKept": 0.3335,
+        "stress": 0.1076,
+        "crossings": 1141,
+        "lengthSpread": 0.3267,
+        "neighborsKept": 0.3303,
         "seconds": 9,
         "settled": true,
+        "ready": 1,
+        "improving": false,
         "stresses": [
-          0.1164,
-          0.1029,
-          0.0963
+          0.1076,
+          0.0963,
+          0.109
         ]
       },
       "underground": {
-        "stress": 0.2171,
-        "crossings": 163,
-        "lengthSpread": 0.2163,
-        "neighborsKept": 0.204,
-        "seconds": 8,
+        "stress": 0.2052,
+        "crossings": 158,
+        "lengthSpread": 0.1933,
+        "neighborsKept": 0.1806,
+        "seconds": 9,
         "settled": true,
+        "ready": 3,
+        "improving": false,
         "stresses": [
-          0.2027,
-          0.2195,
-          0.2171
+          0.1925,
+          0.2142,
+          0.2052
         ]
       },
       "mesh": {
-        "stress": 0.0981,
-        "crossings": 3695,
-        "lengthSpread": 0.3417,
-        "neighborsKept": 0.5319,
+        "stress": 0.1092,
+        "crossings": 3590,
+        "lengthSpread": 0.3424,
+        "neighborsKept": 0.5418,
         "seconds": 9,
         "settled": true,
+        "ready": 1.8,
+        "improving": false,
         "stresses": [
-          0.0981,
-          0.1347,
-          0.055
+          0.1092,
+          0.1267,
+          0.0491
         ]
       },
       "communities": {
-        "stress": 0.1543,
-        "crossings": 32658,
-        "lengthSpread": 0.4884,
-        "neighborsKept": 0.0704,
+        "stress": 0.1523,
+        "crossings": 33162,
+        "lengthSpread": 0.4872,
+        "neighborsKept": 0.0768,
         "seconds": 9,
         "settled": true,
+        "ready": 1.2,
+        "improving": false,
         "stresses": [
-          0.1539,
-          0.1543,
-          0.1551
+          0.1552,
+          0.1523,
+          0.151
         ]
       }
     },
     "GraphAlchemist_Alchemy": {
       "grid": {
-        "stress": 0.1179,
-        "crossings": 60,
-        "lengthSpread": 0.3114,
-        "neighborsKept": 0.63,
+        "stress": 0.0238,
+        "crossings": 0,
+        "lengthSpread": 0.1444,
+        "neighborsKept": 0.9117,
         "seconds": 9,
         "settled": true,
+        "ready": 4.3,
+        "improving": true,
         "stresses": [
-          0.0868,
-          0.1616,
-          0.1179
+          0.0219,
+          0.0238,
+          0.0652
         ]
       },
       "tree": {
-        "stress": 0.1358,
-        "crossings": 7,
-        "lengthSpread": 0.4151,
-        "neighborsKept": 0.5617,
+        "stress": 0.1524,
+        "crossings": 9,
+        "lengthSpread": 0.433,
+        "neighborsKept": 0.5433,
         "seconds": 9,
         "settled": true,
+        "ready": 1.3,
+        "improving": false,
         "stresses": [
-          0.1162,
-          0.1653,
-          0.1358
+          0.1385,
+          0.1687,
+          0.1524
         ]
       },
       "miserables": {
-        "stress": 0.1119,
-        "crossings": 915,
-        "lengthSpread": 0.5433,
-        "neighborsKept": 0.4916,
+        "stress": 0.1118,
+        "crossings": 1006,
+        "lengthSpread": 0.5638,
+        "neighborsKept": 0.4938,
         "seconds": 9,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
-          0.1119,
-          0.1124,
-          0.1022
+          0.1102,
+          0.1118,
+          0.1123
         ]
       },
       "underground": {
-        "stress": 0.2286,
-        "crossings": 129,
-        "lengthSpread": 0.4569,
-        "neighborsKept": 0.4233,
-        "seconds": 8,
+        "stress": 0.2354,
+        "crossings": 167,
+        "lengthSpread": 0.48,
+        "neighborsKept": 0.403,
+        "seconds": 9,
         "settled": true,
+        "ready": 1.4,
+        "improving": false,
         "stresses": [
-          0.2432,
-          0.2286,
-          0.1828
+          0.2354,
+          0.2435,
+          0.2296
         ]
       },
       "mesh": {
-        "stress": 0.2012,
-        "crossings": 4837,
-        "lengthSpread": 0.5293,
-        "neighborsKept": 0.4953,
+        "stress": 0.1809,
+        "crossings": 4693,
+        "lengthSpread": 0.4953,
+        "neighborsKept": 0.504,
         "seconds": 9,
         "settled": true,
+        "ready": 1.4,
+        "improving": false,
         "stresses": [
-          0.2012,
-          0.1971,
-          0.2315
+          0.1565,
+          0.1809,
+          0.2113
         ]
       },
       "communities": {
-        "stress": 0.1605,
-        "crossings": 28530,
-        "lengthSpread": 0.6368,
-        "neighborsKept": 0.1976,
+        "stress": 0.1627,
+        "crossings": 27229,
+        "lengthSpread": 0.6654,
+        "neighborsKept": 0.2046,
         "seconds": 9,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
-          0.1625,
-          0.16,
-          0.1605
+          0.1665,
+          0.1627,
+          0.1539
         ]
       }
     },
@@ -937,79 +1069,91 @@
       "grid": {
         "stress": 0.0251,
         "crossings": 0,
-        "lengthSpread": 0.2153,
+        "lengthSpread": 0.2154,
         "neighborsKept": 0.95,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.0251,
           0.0251,
-          0.1218
+          0.0251
         ]
       },
       "tree": {
-        "stress": 0.1115,
-        "crossings": 2,
-        "lengthSpread": 0.6226,
-        "neighborsKept": 0.5013,
-        "seconds": 8,
+        "stress": 0.1077,
+        "crossings": 1,
+        "lengthSpread": 0.6358,
+        "neighborsKept": 0.5354,
+        "seconds": 21,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
-          0.1146,
-          0.1115,
-          0.1107
+          0.1107,
+          0.1073,
+          0.1077
         ]
       },
       "miserables": {
-        "stress": 0.1309,
-        "crossings": 789,
-        "lengthSpread": 0.6247,
-        "neighborsKept": 0.5527,
-        "seconds": 8,
+        "stress": 0.1311,
+        "crossings": 765,
+        "lengthSpread": 0.6295,
+        "neighborsKept": 0.5332,
+        "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
-          0.1333,
+          0.1361,
           0.1262,
-          0.1309
+          0.1311
         ]
       },
       "underground": {
-        "stress": 0.1329,
-        "crossings": 32,
-        "lengthSpread": 0.5167,
-        "neighborsKept": 0.7627,
-        "seconds": 15,
+        "stress": 0.1356,
+        "crossings": 37,
+        "lengthSpread": 0.5034,
+        "neighborsKept": 0.7559,
+        "seconds": 23,
         "settled": true,
+        "ready": 4.2,
+        "improving": false,
         "stresses": [
-          0.1237,
-          0.1329,
-          0.1524
+          0.1425,
+          0.1272,
+          0.1356
         ]
       },
       "mesh": {
-        "stress": 0.0372,
-        "crossings": 2124,
-        "lengthSpread": 0.4475,
-        "neighborsKept": 0.6735,
-        "seconds": 10,
+        "stress": 0.0926,
+        "crossings": 2570,
+        "lengthSpread": 0.52,
+        "neighborsKept": 0.6178,
+        "seconds": 5,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
           0.0927,
-          0.0372,
+          0.0926,
           0.0372
         ]
       },
       "communities": {
-        "stress": 0.1623,
-        "crossings": 26621,
-        "lengthSpread": 0.7526,
-        "neighborsKept": 0.2045,
-        "seconds": 7,
+        "stress": 0.1657,
+        "crossings": 26813,
+        "lengthSpread": 0.7699,
+        "neighborsKept": 0.2128,
+        "seconds": 6,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
+          0.1657,
           0.1623,
-          0.1611,
-          0.1664
+          0.1675
         ]
       }
     },
@@ -1021,6 +1165,8 @@
         "neighborsKept": 0.5783,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.0837,
           0.0837,
@@ -1034,6 +1180,8 @@
         "neighborsKept": 0.374,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.3172,
           0.3172,
@@ -1047,6 +1195,8 @@
         "neighborsKept": 0.3783,
         "seconds": 4,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
           0.2285,
           0.2285,
@@ -1060,6 +1210,8 @@
         "neighborsKept": 0.5776,
         "seconds": 4,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
           0.3504,
           0.3504,
@@ -1073,6 +1225,8 @@
         "neighborsKept": 0.3086,
         "seconds": 4,
         "settled": true,
+        "ready": 1.1,
+        "improving": false,
         "stresses": [
           0.28,
           0.28,
@@ -1086,6 +1240,8 @@
         "neighborsKept": 0.1213,
         "seconds": 4,
         "settled": true,
+        "ready": 1.6,
+        "improving": false,
         "stresses": [
           0.2441,
           0.2441,
@@ -1101,6 +1257,8 @@
         "neighborsKept": 0.5633,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.06,
           0.06,
@@ -1111,9 +1269,11 @@
         "stress": 0.2623,
         "crossings": 0,
         "lengthSpread": 1.0291,
-        "neighborsKept": 0.5354,
+        "neighborsKept": 0.4488,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.2623,
           0.2623,
@@ -1122,11 +1282,13 @@
       },
       "miserables": {
         "stress": 0.2309,
-        "crossings": 945,
+        "crossings": 947,
         "lengthSpread": 0.7317,
         "neighborsKept": 0.4924,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.2309,
           0.2309,
@@ -1135,11 +1297,13 @@
       },
       "underground": {
         "stress": 0.4688,
-        "crossings": 86,
+        "crossings": 87,
         "lengthSpread": 2.0607,
         "neighborsKept": 0.8255,
         "seconds": 4,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
           0.4688,
           0.4688,
@@ -1148,11 +1312,13 @@
       },
       "mesh": {
         "stress": 0.3515,
-        "crossings": 11117,
+        "crossings": 11140,
         "lengthSpread": 1.2315,
         "neighborsKept": 0.4421,
         "seconds": 4,
         "settled": true,
+        "ready": 1.2,
+        "improving": false,
         "stresses": [
           0.3515,
           0.3515,
@@ -1161,11 +1327,13 @@
       },
       "communities": {
         "stress": 0.3107,
-        "crossings": 44763,
+        "crossings": 44771,
         "lengthSpread": 0.9975,
-        "neighborsKept": 0.2071,
+        "neighborsKept": 0.2075,
         "seconds": 4,
         "settled": true,
+        "ready": 6.8,
+        "improving": false,
         "stresses": [
           0.3107,
           0.3107,
@@ -1181,6 +1349,8 @@
         "neighborsKept": 0.2958,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.2331,
           0.2331,
@@ -1194,6 +1364,8 @@
         "neighborsKept": 0.0761,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.25,
           0.25,
@@ -1207,6 +1379,8 @@
         "neighborsKept": 0.4227,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.1265,
           0.1265,
@@ -1220,6 +1394,8 @@
         "neighborsKept": 0.1511,
         "seconds": 4,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
           0.3013,
           0.3013,
@@ -1233,6 +1409,8 @@
         "neighborsKept": 0.2958,
         "seconds": 4,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
           0.2677,
           0.2677,
@@ -1246,6 +1424,8 @@
         "neighborsKept": 0.1318,
         "seconds": 4,
         "settled": true,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
           0.173,
           0.173,
@@ -1261,6 +1441,8 @@
         "neighborsKept": 0.5117,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.124,
           0.124,
@@ -1271,9 +1453,11 @@
         "stress": 0.2533,
         "crossings": 0,
         "lengthSpread": 0.8748,
-        "neighborsKept": 0.3268,
+        "neighborsKept": 0.3241,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
           0.2533,
           0.2533,
@@ -1287,6 +1471,8 @@
         "neighborsKept": 0.4515,
         "seconds": 4,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
           0.2412,
           0.2412,
@@ -1300,6 +1486,8 @@
         "neighborsKept": 0.7882,
         "seconds": 4,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
           0.4055,
           0.4055,
@@ -1308,11 +1496,13 @@
       },
       "mesh": {
         "stress": 0.4148,
-        "crossings": 9960,
+        "crossings": 9965,
         "lengthSpread": 1.5087,
         "neighborsKept": 0.3974,
         "seconds": 4,
         "settled": true,
+        "ready": 1.8,
+        "improving": false,
         "stresses": [
           0.4148,
           0.4148,
@@ -1326,6 +1516,8 @@
         "neighborsKept": 0.1706,
         "seconds": 4,
         "settled": true,
+        "ready": 5.8,
+        "improving": false,
         "stresses": [
           0.3709,
           0.3709,
@@ -1335,161 +1527,185 @@
     },
     "samizdatco_arbor": {
       "grid": {
-        "stress": 0.0183,
+        "stress": 0.0184,
         "crossings": 0,
-        "lengthSpread": 0.1063,
+        "lengthSpread": 0.107,
         "neighborsKept": 1,
-        "seconds": 20,
+        "seconds": 15,
         "settled": true,
+        "ready": 8.1,
+        "improving": false,
         "stresses": [
-          0.0183,
-          0.018,
-          0.019
+          0.0184,
+          0.0185,
+          0.0182
         ]
       },
       "tree": {
-        "stress": 0.1414,
-        "crossings": 4,
-        "lengthSpread": 0.4583,
-        "neighborsKept": 0.6115,
+        "stress": 0.1155,
+        "crossings": 8,
+        "lengthSpread": 0.4206,
+        "neighborsKept": 0.6824,
         "seconds": 30,
         "settled": false,
+        "ready": 12.1,
+        "improving": false,
         "stresses": [
-          0.1245,
-          0.1414,
-          0.1461
+          0.1155,
+          0.1151,
+          0.1576
         ]
       },
       "miserables": {
-        "stress": 0.116,
-        "crossings": 917,
-        "lengthSpread": 0.5104,
-        "neighborsKept": 0.5007,
+        "stress": 0.1179,
+        "crossings": 895,
+        "lengthSpread": 0.5168,
+        "neighborsKept": 0.4998,
         "seconds": 30,
         "settled": false,
+        "ready": 3.5,
+        "improving": false,
         "stresses": [
-          0.1116,
-          0.116,
-          0.1202
+          0.1179,
+          0.1227,
+          0.1114
         ]
       },
       "underground": {
-        "stress": 0.1166,
-        "crossings": 35,
-        "lengthSpread": 0.3604,
-        "neighborsKept": 0.6789,
+        "stress": 0.137,
+        "crossings": 80,
+        "lengthSpread": 0.3645,
+        "neighborsKept": 0.6092,
         "seconds": 30,
         "settled": false,
+        "ready": 26.8,
+        "improving": true,
         "stresses": [
-          0.1166,
-          0.1412,
-          0.1073
+          0.137,
+          0.1047,
+          0.1453
         ]
       },
       "mesh": {
-        "stress": 0.0384,
-        "crossings": 2476,
-        "lengthSpread": 0.3653,
-        "neighborsKept": 0.6532,
+        "stress": 0.0621,
+        "crossings": 2529,
+        "lengthSpread": 0.4005,
+        "neighborsKept": 0.6537,
         "seconds": 30,
         "settled": false,
+        "ready": 28.1,
+        "improving": true,
         "stresses": [
-          0.045,
-          0.0384,
-          0.0269
+          0.0468,
+          0.0621,
+          0.1104
         ]
       },
       "communities": {
-        "stress": 0.1562,
-        "crossings": 28450,
-        "lengthSpread": 0.5764,
-        "neighborsKept": 0.1754,
+        "stress": 0.1578,
+        "crossings": 29302,
+        "lengthSpread": 0.573,
+        "neighborsKept": 0.1661,
         "seconds": 30,
         "settled": false,
+        "ready": 1.5,
+        "improving": false,
         "stresses": [
-          0.1506,
-          0.1562,
-          0.1638
+          0.161,
+          0.1578,
+          0.157
         ]
       }
     },
     "strathausen_dracula": {
       "grid": {
-        "stress": 0.0541,
-        "crossings": 35,
-        "lengthSpread": 0.1243,
-        "neighborsKept": 0.6892,
+        "stress": 0.0946,
+        "crossings": 62,
+        "lengthSpread": 0.1809,
+        "neighborsKept": 0.6708,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
-          0.0474,
-          0.0759,
-          0.0541
+          0.1256,
+          0.0946,
+          0.0857
         ]
       },
       "tree": {
-        "stress": 0.1473,
-        "crossings": 34,
-        "lengthSpread": 0.2146,
-        "neighborsKept": 0.2808,
+        "stress": 0.1433,
+        "crossings": 19,
+        "lengthSpread": 0.2265,
+        "neighborsKept": 0.3333,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
-          0.1473,
-          0.1386,
-          0.1522
+          0.149,
+          0.1433,
+          0.143
         ]
       },
       "miserables": {
-        "stress": 0.1027,
-        "crossings": 960,
-        "lengthSpread": 0.4142,
-        "neighborsKept": 0.4305,
+        "stress": 0.1073,
+        "crossings": 1023,
+        "lengthSpread": 0.4178,
+        "neighborsKept": 0.423,
         "seconds": 4,
         "settled": true,
+        "ready": 0.3,
+        "improving": false,
         "stresses": [
-          0.1027,
-          0.1053,
-          0.1027
+          0.1057,
+          0.1073,
+          0.1096
         ]
       },
       "underground": {
-        "stress": 0.2272,
-        "crossings": 208,
-        "lengthSpread": 0.2499,
-        "neighborsKept": 0.2719,
+        "stress": 0.2526,
+        "crossings": 293,
+        "lengthSpread": 0.2538,
+        "neighborsKept": 0.2441,
         "seconds": 4,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
-          0.2272,
-          0.2197,
-          0.2437
+          0.2402,
+          0.2622,
+          0.2526
         ]
       },
       "mesh": {
-        "stress": 0.193,
-        "crossings": 5519,
-        "lengthSpread": 0.3838,
-        "neighborsKept": 0.419,
+        "stress": 0.1756,
+        "crossings": 5126,
+        "lengthSpread": 0.3776,
+        "neighborsKept": 0.4404,
         "seconds": 4,
         "settled": true,
+        "ready": 0.6,
+        "improving": false,
         "stresses": [
-          0.2071,
-          0.193,
-          0.17
+          0.1748,
+          0.1845,
+          0.1756
         ]
       },
       "communities": {
-        "stress": 0.156,
-        "crossings": 31597,
-        "lengthSpread": 0.4797,
-        "neighborsKept": 0.1153,
+        "stress": 0.1521,
+        "crossings": 31560,
+        "lengthSpread": 0.4811,
+        "neighborsKept": 0.1117,
         "seconds": 4,
         "settled": true,
+        "ready": 0.5,
+        "improving": false,
         "stresses": [
-          0.157,
-          0.156,
-          0.1518
+          0.1518,
+          0.1521,
+          0.1619
         ]
       }
     },
@@ -1501,6 +1717,8 @@
         "neighborsKept": 1,
         "seconds": 5,
         "settled": true,
+        "ready": 1,
+        "improving": false,
         "stresses": [
           0.0165,
           0.0165,
@@ -1514,6 +1732,8 @@
         "neighborsKept": 0.6089,
         "seconds": 20,
         "settled": true,
+        "ready": 3.8,
+        "improving": false,
         "stresses": [
           0.1068,
           0.1068,
@@ -1527,6 +1747,8 @@
         "neighborsKept": 0.4952,
         "seconds": 7,
         "settled": true,
+        "ready": 1.3,
+        "improving": false,
         "stresses": [
           0.1063,
           0.1063,
@@ -1540,6 +1762,8 @@
         "neighborsKept": 0.839,
         "seconds": 9,
         "settled": true,
+        "ready": 3,
+        "improving": false,
         "stresses": [
           0.0715,
           0.0715,
@@ -1553,6 +1777,8 @@
         "neighborsKept": 0.6841,
         "seconds": 9,
         "settled": true,
+        "ready": 1.3,
+        "improving": false,
         "stresses": [
           0.0607,
           0.0607,
@@ -1566,6 +1792,8 @@
         "neighborsKept": 0.1477,
         "seconds": 10,
         "settled": true,
+        "ready": 0.7,
+        "improving": false,
         "stresses": [
           0.157,
           0.157,
@@ -1581,6 +1809,8 @@
         "neighborsKept": 0.7733,
         "seconds": 7,
         "settled": true,
+        "ready": 2.3,
+        "improving": false,
         "stresses": [
           0.055,
           0.055,
@@ -1594,6 +1824,8 @@
         "neighborsKept": 0.4567,
         "seconds": 7,
         "settled": true,
+        "ready": 1.3,
+        "improving": false,
         "stresses": [
           0.0973,
           0.0973,
@@ -1607,6 +1839,8 @@
         "neighborsKept": 0.6176,
         "seconds": 7,
         "settled": true,
+        "ready": 0.8,
+        "improving": false,
         "stresses": [
           0.1026,
           0.1026,
@@ -1620,6 +1854,8 @@
         "neighborsKept": 0.7736,
         "seconds": 7,
         "settled": true,
+        "ready": 2,
+        "improving": false,
         "stresses": [
           0.1582,
           0.1582,
@@ -1633,6 +1869,8 @@
         "neighborsKept": 0.6125,
         "seconds": 7,
         "settled": true,
+        "ready": 2.3,
+        "improving": false,
         "stresses": [
           0.143,
           0.143,
@@ -1644,8 +1882,10 @@
         "crossings": null,
         "lengthSpread": 0.5609,
         "neighborsKept": 0.2372,
-        "seconds": 7,
+        "seconds": 8,
         "settled": true,
+        "ready": 1.5,
+        "improving": false,
         "stresses": [
           0.1161,
           0.1161,
@@ -1661,6 +1901,8 @@
         "neighborsKept": 0.4542,
         "seconds": 8,
         "settled": true,
+        "ready": 2.5,
+        "improving": false,
         "stresses": [
           0.1765,
           0.1765,
@@ -1674,6 +1916,8 @@
         "neighborsKept": 0.2362,
         "seconds": 8,
         "settled": true,
+        "ready": 1.5,
+        "improving": false,
         "stresses": [
           0.1998,
           0.1998,
@@ -1687,6 +1931,8 @@
         "neighborsKept": 0.4845,
         "seconds": 8,
         "settled": true,
+        "ready": 0.8,
+        "improving": false,
         "stresses": [
           0.1427,
           0.1427,
@@ -1700,6 +1946,8 @@
         "neighborsKept": 0.4483,
         "seconds": 7,
         "settled": true,
+        "ready": 2,
+        "improving": false,
         "stresses": [
           0.2107,
           0.2107,
@@ -1711,8 +1959,10 @@
         "crossings": 5554,
         "lengthSpread": 0.5581,
         "neighborsKept": 0.439,
-        "seconds": 8,
+        "seconds": 7,
         "settled": true,
+        "ready": 2.3,
+        "improving": false,
         "stresses": [
           0.1584,
           0.1584,
@@ -1726,6 +1976,8 @@
         "neighborsKept": 0.1735,
         "seconds": 7,
         "settled": true,
+        "ready": 1,
+        "improving": false,
         "stresses": [
           0.1663,
           0.1663,
@@ -1737,10 +1989,12 @@
       "grid": {
         "stress": 0.0165,
         "crossings": 0,
-        "lengthSpread": 0.023,
+        "lengthSpread": 0.0224,
         "neighborsKept": 1,
         "seconds": 6,
         "settled": true,
+        "ready": 1,
+        "improving": true,
         "stresses": [
           0.0165,
           0.0165,
@@ -1748,68 +2002,78 @@
         ]
       },
       "tree": {
-        "stress": 0.0873,
-        "crossings": 3,
-        "lengthSpread": 0.145,
-        "neighborsKept": 0.4081,
-        "seconds": 7,
+        "stress": 0.0938,
+        "crossings": 4,
+        "lengthSpread": 0.1461,
+        "neighborsKept": 0.3858,
+        "seconds": 9,
         "settled": true,
+        "ready": 0.8,
+        "improving": false,
         "stresses": [
-          0.087,
-          0.0962,
-          0.0873
+          0.0878,
+          0.1053,
+          0.0938
         ]
       },
       "miserables": {
-        "stress": 0.1338,
-        "crossings": 1569,
-        "lengthSpread": 0.415,
-        "neighborsKept": 0.3006,
+        "stress": 0.1253,
+        "crossings": 1438,
+        "lengthSpread": 0.3898,
+        "neighborsKept": 0.2875,
         "seconds": 30,
         "settled": false,
+        "ready": 29.8,
+        "improving": false,
         "stresses": [
-          0.1288,
-          0.1348,
-          0.1338
+          0.1253,
+          0.1245,
+          0.1326
         ]
       },
       "underground": {
-        "stress": 0.0863,
-        "crossings": 65,
-        "lengthSpread": 0.1408,
-        "neighborsKept": 0.6108,
-        "seconds": 10,
+        "stress": 0.0702,
+        "crossings": 50,
+        "lengthSpread": 0.1383,
+        "neighborsKept": 0.6672,
+        "seconds": 20,
         "settled": true,
+        "ready": 8.8,
+        "improving": false,
         "stresses": [
-          0.0863,
-          0.0585,
-          0.0918
+          0.1132,
+          0.0651,
+          0.0702
         ]
       },
       "mesh": {
-        "stress": 0.0187,
-        "crossings": 2417,
-        "lengthSpread": 0.2577,
-        "neighborsKept": 0.6833,
-        "seconds": 8,
+        "stress": 0.0186,
+        "crossings": 2450,
+        "lengthSpread": 0.2542,
+        "neighborsKept": 0.6826,
+        "seconds": 9,
         "settled": true,
+        "ready": 2.3,
+        "improving": false,
         "stresses": [
-          0.0187,
+          0.0185,
           0.0186,
-          0.0629
+          0.0638
         ]
       },
       "communities": {
-        "stress": 0.168,
-        "crossings": 44068,
-        "lengthSpread": 0.4732,
-        "neighborsKept": 0.0855,
+        "stress": 0.1708,
+        "crossings": 49689,
+        "lengthSpread": 0.4678,
+        "neighborsKept": 0.0752,
         "seconds": 30,
         "settled": false,
+        "ready": 0.4,
+        "improving": false,
         "stresses": [
-          0.168,
-          0.1678,
-          0.1705
+          0.1673,
+          0.1708,
+          0.1715
         ]
       }
     }

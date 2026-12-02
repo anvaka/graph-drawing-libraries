@@ -31,6 +31,8 @@ export const measures = [
     title: 'Crossings',
     better: 'less',
     brief: 'Crossings are pairs of links that cross.',
+    // What a layout without the number shows in its place
+    missing: 'in space',
     value: numbers => numbers.crossings,
     format: value => whole.format(value),
     about: 'Pairs of links that cross. A layout in space has none to count.'
@@ -77,10 +79,22 @@ measures.push({
   key: 'rank',
   title: 'Overall rank',
   better: 'less',
-  brief: `Overall rank is the place of a layout among the layouts of the ${Object.keys(quality.libraries).length} libraries, averaged over the other ${measures.length} numbers. 1 is a layout that is the best by every one of them.`,
+  brief: `Overall rank is the place of a layout among the layouts of the ${Object.keys(quality.libraries).length} libraries, averaged over distance error, crossings, link length spread and neighbors kept. 1 is a layout that is the best by every one of them.`,
   value: numbers => ranks.get(numbers),
   format: value => tenths.format(value),
   about: `For every graph and every number above, the layouts of the libraries of the list are put in order, the best first. This is the average place of a layout over the ${measures.length} numbers: 1 is a layout that is the best by all of them. Equal layouts share a place. A layout in space has no crossings and is ranked by the other numbers, and a tool that is not on the list gets the place it would have among the libraries. Every number counts as much as the others. That is a choice of ours: you may care about one of them more.`
+});
+
+// Time is not a part of the rank: a library that stops early with a poor
+// layout is fast, and that makes its layout no better
+measures.push({
+  key: 'ready',
+  title: 'Time to layout',
+  better: 'less',
+  brief: 'Time to layout is how many seconds after it got the graph a library had the layout that it ended with.',
+  value: numbers => numbers.ready,
+  format: value => `${tenths.format(value)} s`,
+  about: `While a library worked, we measured the distance error of its layout four times a second. This is the moment after which it stayed within one point of the final one, in seconds after the library got the graph. Many libraries keep moving the nodes for seconds after that without making the layout better, and some were still getting better when the ${quality.watchSeconds} seconds were over: their layouts say so. The time is from one computer at its full speed. Most libraries move the nodes a step per frame of the screen, so on graphs this small it shows the pace that a demo chose more than how fast a library computes: "Largest graph" in the list of libraries is about that. It is not a part of the overall rank, a quick layout is not a better one.`
 });
 
 /**

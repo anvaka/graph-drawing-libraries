@@ -70,6 +70,8 @@ test('every library has layouts of the quality graphs', () => {
       if (numbers.failed) continue;
       assert.ok(numbers.stress >= 0 && numbers.stress <= 1, `${example} has a stress of ${numbers.stress} on "${graph.id}"`);
       assert.equal(pictures.layouts[example]?.length, graph.nodes * 2, `${example} has no picture of "${graph.id}"`);
+      // When it had the layout that it ended with
+      assert.ok(numbers.ready >= 0 && numbers.ready <= quality.watchSeconds + 1, `${example} has no time of "${graph.id}"`);
     }
   }
 });

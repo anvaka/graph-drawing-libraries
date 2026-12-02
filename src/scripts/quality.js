@@ -9,6 +9,10 @@
  * Most layouts start from random positions, so a library draws every graph
  * RUNS times, and the run with the median stress is the one that is kept.
  *
+ * While a library works, its layout is measured a few times a second: this
+ * says how soon it had the layout that it ended with, and whether it was
+ * still getting better when the time was up.
+ *
  * The numbers go to data/quality.json. The positions of the kept runs go to
  * public/quality/<graph>.json: the website draws the layouts from them, all
  * in the same way, next to the numbers.
@@ -17,7 +21,7 @@
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
-import { measureLayout } from '../app/layoutQuality.js';
+import { measureLayout, stress } from '../app/layoutQuality.js';
 import { launchChrome, serveWebsite } from './chrome.js';
 import { GRAPHS, center, describe, diagonal, medianRun, picture, readJSON, round } from './qualityGraphs.js';
 
@@ -31,7 +35,12 @@ const WATCH_MS = 30000;
 const STILL = 0.002;
 // ...for this many seconds in a row
 const STILL_SECONDS = 3;
-const POLL_MS = 500;
+const POLL_MS = 250;
+// A library has its layout when the distance error (the square root of the
+// stress) is this close to the one it ends with, and stays there
+const CLOSE = 0.01;
+// It is still getting better at the end when the last seconds gained more than that
+const LAST_SECONDS = 5;
 // A page that is busy does not answer. This is how long one question waits.
 const ANSWER_MS = 5000;
 const ATTEMPTS = 3;
@@ -113,6 +122,10 @@ for (const graph of GRAPHS) {
       // How long the library worked, and whether the drawing had stopped by then
       seconds: median.seconds,
       settled: median.settled,
+      // When it had the layout that it ended with, in seconds after it got the graph
+      ready: median.ready,
+      // Whether the layout was still getting better when the time was up
+      improving: median.improving,
       // The stress of every run: how much the result depends on luck
       stresses: runs.map(run => (run.positions ? round(run.numbers.stress) : null))
     };
@@ -126,7 +139,8 @@ process.exit(0);
 
 /**
  * One run of a library on a graph. Resolves with `{positions, numbers,
- * seconds, settled}`, or with `{failed}` when the library made no layout.
+ * seconds, settled, ready, improving}`, or with `{failed}` when the
+ * library made no layout.
  */
 async function layoutOf(example, graph) {
   // A Chrome that does not start or loses its page is tried again
@@ -155,11 +169,19 @@ async function oneLayoutOf(example, graph) {
     let last = null;
     let still = 0;
     const samples = [];
+    // [seconds since the library got the graph, distance error] of every look at the layout
+    const errors = [];
     while (Date.now() - from < WATCH_MS) {
       await sleep(POLL_MS);
-      const positions = inOrder(await ask(page, () => window.runSuite.positions?.()), graph.ids);
+      // The page has the clock: it knows when the library got the graph
+      const answer = await ask(page, () => ({
+        seconds: (performance.now() - performance.getEntriesByName('graph-ready')[0].startTime) / 1000,
+        positions: window.runSuite.positions?.()
+      }));
+      const positions = inOrder(answer?.positions, graph.ids);
       if (!positions) continue;
       last = positions;
+      errors.push([answer.seconds, Math.sqrt(stress(graph.simple, unitSize(positions)))]);
       samples.push({ at: Date.now(), positions });
       // Compare with what it was a second ago
       const before = samples.find(sample => Date.now() - sample.at <= 1000 + POLL_MS / 2);
@@ -173,7 +195,8 @@ async function oneLayoutOf(example, graph) {
       positions: last,
       numbers: measureLayout(graph.simple, last),
       seconds: Math.round((Date.now() - from) / 1000),
-      settled: still >= STILL_SECONDS * 1000 / POLL_MS
+      settled: still >= STILL_SECONDS * 1000 / POLL_MS,
+      ...overTime(errors)
     };
   } catch (error) {
     return { failed: error.message.split('\n')[0].slice(0, 120), broken: true };
@@ -182,6 +205,31 @@ async function oneLayoutOf(example, graph) {
     await Promise.race([browser?.close(), sleep(5000)]).catch(() => {});
     browser?.process()?.kill('SIGKILL');
   }
+}
+
+/**
+ * What the distance error did while the library worked. `errors` has
+ * [seconds, error] of every look at the layout, the last one is the layout
+ * that is measured.
+ */
+function overTime(errors) {
+  const [end, final] = errors.at(-1);
+  // The first look after which the error stays close to the final one
+  let ready = end;
+  for (let i = errors.length - 1; i >= 0 && Math.abs(errors[i][1] - final) <= CLOSE; i--) ready = errors[i][0];
+  const earlier = errors.findLast(([seconds]) => seconds <= end - LAST_SECONDS);
+  return {
+    ready: Math.round(ready * 10) / 10,
+    improving: Boolean(earlier) && earlier[1] - final > CLOSE
+  };
+}
+
+// The same layout in a box of 1: the coordinates of a layout that went wrong
+// are too large to square
+function unitSize(positions) {
+  const size = diagonal(positions);
+  if (!(size > 0) || !Number.isFinite(size)) return positions;
+  return positions.map(position => position.map(value => value / size));
 }
 
 // The answer of the page, or undefined when it is too busy to answer
