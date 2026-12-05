@@ -31,14 +31,17 @@ svg {
 <script src="../lib/cola.min.js"></script>
 <script src='../../../performance/runSuite.js'></script>
 <script>
-runSuite(function (ngraph) {
+// With ?sizes=names or ?sizes=degree in the address nodes have a size, and
+// sizeOf(id) gives [width, height] of a node
+runSuite(function (ngraph, sizeOf) {
   var nodes = [];
   var links = [];
   var indexOf = new Map();
 
   ngraph.forEachNode(function (node) {
     indexOf.set(node.id, nodes.length);
-    nodes.push({});
+    // the layout reads the size of a node from its width and height
+    nodes.push(sizeOf ? { width: sizeOf(node.id)[0], height: sizeOf(node.id)[1] } : {});
   });
   ngraph.forEachLink(function (link) {
     // source and target are indices of the nodes
@@ -50,17 +53,28 @@ runSuite(function (ngraph) {
   var lines = links.map(function () {
     return append(svg, 'line', { 'class': 'link' });
   });
-  var circles = nodes.map(function () {
-    return append(svg, 'circle', { 'class': 'node', r: 5 });
+  var shapes = nodes.map(function (node) {
+    if (!sizeOf) return append(svg, 'circle', { 'class': 'node', r: 5 });
+    return append(svg, 'rect', { 'class': 'node', width: node.width, height: node.height });
   });
 
   var layout = new cola.Layout()
     .size([document.body.clientWidth, document.body.clientHeight])
     .nodes(nodes)
     .links(links)
-    .on('tick', draw)
+    .on('tick', draw);
+
+  if (sizeOf) {
+    // Nodes with a size are not allowed to overlap. The documentation of
+    // WebCola starts such a layout with 10 steps without constraints, 15 with
+    // the constraints of the user (there are none here) and 20 with all of
+    // them, so that the graph can untangle before the nodes get in each
+    // other's way
+    layout.avoidOverlaps(true).start(10, 15, 20, 0, false);
+  } else {
     // the last argument asks the layout not to run to the end right away...
-    .start(0, 0, 0, 0, false);
+    layout.start(0, 0, 0, 0, false);
+  }
 
   // ...so that we can show every step of it
   requestAnimationFrame(function step() {
@@ -74,7 +88,8 @@ runSuite(function (ngraph) {
     });
     var left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
     nodes.forEach(function (node, i) {
-      setAttributes(circles[i], { cx: node.x, cy: node.y });
+      if (sizeOf) setAttributes(shapes[i], { x: node.x - node.width / 2, y: node.y - node.height / 2 });
+      else setAttributes(shapes[i], { cx: node.x, cy: node.y });
       left = Math.min(left, node.x);
       top = Math.min(top, node.y);
       right = Math.max(right, node.x);

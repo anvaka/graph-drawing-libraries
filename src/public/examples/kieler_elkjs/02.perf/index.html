@@ -30,6 +30,10 @@ text {
   text-anchor: middle;
   dominant-baseline: central;
 }
+
+.sized text {
+  font-size: 11px;
+}
 </style>
 </head>
 <body>
@@ -44,13 +48,16 @@ text {
 <script src="../lib/elk.bundled.js"></script>
 <script src='../../../performance/runSuite.js'></script>
 <script>
-runSuite(function (ngraph) {
+// With ?sizes=names or ?sizes=degree in the address nodes have a size, and
+// sizeOf(id) gives [width, height] of a node
+runSuite(function (ngraph, sizeOf) {
   var children = [];
   var edges = [];
 
   ngraph.forEachNode(function (node) {
     // ELK needs to know dimensions of each node.
-    children.push({ id: String(node.id), width: 40, height: 30 });
+    var size = sizeOf ? sizeOf(node.id) : [40, 30];
+    children.push({ id: String(node.id), width: size[0], height: size[1] });
   });
   ngraph.forEachLink(function (link) {
     edges.push({ id: 'e' + edges.length, sources: [String(link.fromId)], targets: [String(link.toId)] });
@@ -66,6 +73,8 @@ runSuite(function (ngraph) {
   // ELK computes positions only, drawing is up to you. Here we use plain SVG:
   function draw(graph) {
     var svg = document.getElementById('mynetwork');
+    // names of nodes with a size are written smaller, to fit a box of a name
+    if (sizeOf) svg.setAttribute('class', 'sized');
     // scale the picture to fit the screen
     svg.setAttribute('viewBox', [-20, -20, graph.width + 40, graph.height + 40].join(' '));
 

@@ -84,6 +84,7 @@ npm run screenshots   # retake the pictures of the libraries in this file and in
 npm run measure       # measure how large a graph each library takes before it freezes the tab (needs Chrome)
 npm run quality       # measure how good the layouts of the libraries are (needs Chrome)
 npm run quality:offline   # the same for tools that are not on the list, see data/offline
+npm run quality:sized     # the same for nodes that have a size, for the libraries that take sizes (needs Chrome)
 npm test
 npm run build   # production version in src/dist
 ```
@@ -116,6 +117,13 @@ npm run build   # production version in src/dist
   `data/quality.json`, the positions of the median run to `public/quality`, and the page draws
   its pictures from them. While a library works, its layout is measured four times a second:
   this gives the time after which the layout stayed as good as it ended.
+* `npm run quality:sized` measures layouts of nodes that have a size. A `02.perf` page that is
+  opened with `sizes=names` or `sizes=degree` in its address gets a box for every node
+  (`app/nodeSizes.js`), and passes the boxes on when its library takes sizes.
+  `app/sizedQuality.js` turns what comes back into numbers: how many nodes overlap, how much
+  room the picture takes for its nodes, and how much of the links is behind other nodes. The
+  numbers go to `data/quality-sized.json`, the positions of the median run to
+  `public/quality/sized`. No page shows them yet.
 * [data/offline](src/data/offline) has layouts of tools that are not on the list, because they
   do not run in a browser or we cannot keep a copy of them. They get the same numbers and
   pictures from the positions of their nodes alone.
