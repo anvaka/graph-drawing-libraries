@@ -7,8 +7,15 @@
  * The callback is always called asynchronously: most graphs are downloaded.
  * Inside of the performance page it can also wait for the visitor to agree,
  * when the library is likely to freeze the tab on the graph, see guard.js
+ *
+ * With `sizes=names` or `sizes=degree` in the query the nodes have a size
+ * (see nodeSizes.js). The callback then gets a second argument, a function
+ * that gives `[width, height]` of a node by its id, and a demo of a library
+ * that takes sizes passes them on. Without `sizes` there is no second
+ * argument, and a demo draws the graph as it always did.
  */
 import loadGraph from './loadGraph.js';
+import { sizeOfNodes } from './nodeSizes.js';
 import { resolveGraphName } from './graphs.js';
 import { markRunning, whyAsk } from './guard.js';
 import limits from '../data/limits.json';
@@ -18,6 +25,12 @@ export default function runSuite(graphReadyCallback) {
   const name = resolveGraphName(query.get('graph'));
 
   loadGraph(name, query).then(async ({ graph, about, credit }) => {
+    let sizeOf;
+    try {
+      if (query.has('sizes')) sizeOf = sizeOfNodes(query.get('sizes'), graph);
+    } catch (error) {
+      return fail(error.message);
+    }
     const nodes = graph.getNodesCount();
     const links = graph.getLinksCount();
     // Guardrails need the toolbar to ask the visitor: a demo page opened on
@@ -36,17 +49,19 @@ export default function runSuite(graphReadyCallback) {
     // [[id, x, y], ...] with a z for a layout in space, and nothing while the
     // library has no layout yet. Layout quality measurements
     // (scripts/quality.js) call it.
-    const positions = graphReadyCallback(graph);
+    const positions = graphReadyCallback(graph, sizeOf);
     if (typeof positions === 'function') window.runSuite.positions = positions;
-  }, error => {
-    const message = `Could not load the graph "${name}": ${error.message}`;
+  }, error => fail(`Could not load the graph "${name}": ${error.message}`));
+
+  // The library gets no graph: the page and the toolbar around it say why
+  function fail(message) {
     tellRunner({ name, error: message });
 
     const note = document.createElement('p');
     note.textContent = message;
     note.style.cssText = 'position: relative; margin: 24px; font: 16px/1.5 system-ui, sans-serif;';
     document.body.append(note);
-  });
+  }
 }
 
 function insideRunner() {

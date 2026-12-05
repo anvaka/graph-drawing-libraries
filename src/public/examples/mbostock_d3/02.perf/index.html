@@ -31,11 +31,14 @@ svg {
 <script src='../lib/d3.v7.min.js'></script>
 <script src='../../../performance/runSuite.js'></script>
 <script>
-runSuite(function (ngraph) {
+// With ?sizes=names or ?sizes=degree in the address nodes have a size, and
+// sizeOf(id) gives [width, height] of a node
+runSuite(function (ngraph, sizeOf) {
   var nodes = [], links = [];
 
   ngraph.forEachNode(function (node) {
-    nodes.push({ id: node.id });
+    var size = sizeOf && sizeOf(node.id);
+    nodes.push(size ? { id: node.id, width: size[0], height: size[1] } : { id: node.id });
   });
   ngraph.forEachLink(function (link) {
     links.push({ source: link.fromId, target: link.toId});
@@ -55,6 +58,14 @@ runSuite(function (ngraph) {
     .force("y", d3.forceY(height / 2))
     .on("tick", ticked);
 
+  if (sizeOf) {
+    // The collision force keeps nodes apart. It knows only circles, so a box
+    // gets the smallest circle that has all of it inside.
+    simulation.force("collide", d3.forceCollide(function (d) {
+      return Math.hypot(d.width, d.height) / 2;
+    }));
+  }
+
   var link = svg.selectAll(".link")
     .data(G.links)
     .enter().append("line")
@@ -62,10 +73,16 @@ runSuite(function (ngraph) {
 
   var node = svg.selectAll(".node")
     .data(G.nodes)
-    .enter().append("circle")
+    .enter().append(sizeOf ? "rect" : "circle")
     .attr("class", "node")
-    .attr("r", 5)
     .call(drag(simulation));
+  if (sizeOf) {
+    node
+      .attr("width", function(d) { return d.width; })
+      .attr("height", function(d) { return d.height; });
+  } else {
+    node.attr("r", 5);
+  }
 
   function ticked() {
     link
@@ -74,9 +91,15 @@ runSuite(function (ngraph) {
       .attr("x2", function(d) { return d.target.x; })
       .attr("y2", function(d) { return d.target.y; });
 
-    node
-      .attr("cx", function(d) { return d.x; })
-      .attr("cy", function(d) { return d.y; });
+    if (sizeOf) {
+      node
+        .attr("x", function(d) { return d.x - d.width / 2; })
+        .attr("y", function(d) { return d.y - d.height / 2; });
+    } else {
+      node
+        .attr("cx", function(d) { return d.x; })
+        .attr("cy", function(d) { return d.y; });
+    }
   }
 
   function drag(simulation) {
