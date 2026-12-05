@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>jacomyal/sigma.js Performance test</title>
+  <style type="text/css">
+    body,
+    #mynetwork {
+      position: absolute;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+<div id="mynetwork"></div>
+
+<script src='../lib/graphology.umd.min.js'></script>
+<script src='../lib/graphology-library.min.js'></script>
+<script src='../lib/sigma.min.js'></script>
+<script src='../../../performance/runSuite.js'></script>
+<script>
+// With ?sizes=names or ?sizes=degree in the address nodes have a size, and
+// sizeOf(id) gives [width, height] of a node
+runSuite(function (ngraph, sizeOf) {
+  // copy ngraph to graphology
+  var graph = new graphology.Graph();
+  ngraph.forEachNode(function (node) {
+    // The size of a node is the radius of its circle. A box gets the smallest
+    // circle that has all of it inside.
+    var size = sizeOf ? Math.hypot(sizeOf(node.id)[0], sizeOf(node.id)[1]) / 2 : 3;
+    graph.addNode(node.id, { x: Math.random(), y: Math.random(), size: size, color: '#666' });
+  });
+  ngraph.forEachLink(function (link) {
+    graph.mergeEdge(link.fromId, link.toId);
+  });
+
+  var renderer = new Sigma(graph, document.getElementById('mynetwork'), sizeOf ? {
+    // sizes that the layout works with are in the units of the graph coordinates
+    itemSizesReference: 'positions',
+    zoomToSizeRatioFunction: function (ratio) { return ratio; }
+  } : {
+    settings: {
+      // node sizes are in pixels, not in the units of the graph coordinates
+      itemSizesReference: 'screen'
+    }
+  });
+
+  var forceAtlas2 = graphologyLibrary.layoutForceAtlas2;
+  var settings = forceAtlas2.inferSettings(graph);
+  // ForceAtlas2 keeps the circles of the nodes apart when it is asked to
+  if (sizeOf) settings.adjustSizes = true;
+  var layout = new graphologyLibrary.FA2Layout(graph, {
+    settings: settings
+  });
+  layout.start();
+
+  // where the nodes are now: the layout quality measurements ask for it
+  return function () {
+    return graph.mapNodes(function (id, attributes) { return [id, attributes.x, attributes.y]; });
+  };
+});
+</script>
+</body>
+</html>
