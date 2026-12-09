@@ -30,6 +30,10 @@ text {
   text-anchor: middle;
   dominant-baseline: central;
 }
+
+.sized text {
+  font-size: 11px;
+}
 </style>
 </head>
 <body>
@@ -44,7 +48,9 @@ text {
 <script src="../lib/dagre.min.js"></script>
 <script src='../../../performance/runSuite.js'></script>
 <script>
-runSuite(function (ngraph) {
+// With ?sizes=names or ?sizes=degree in the address nodes have a size, and
+// sizeOf(id) gives [width, height] of a node
+runSuite(function (ngraph, sizeOf) {
   // Create a new directed graph
   var g = new dagre.graphlib.Graph()
     .setGraph({})
@@ -52,7 +58,8 @@ runSuite(function (ngraph) {
 
   ngraph.forEachNode(function (node) {
     // Dagre needs to know dimensions of each node.
-    g.setNode(node.id, { label: node.id.toString(), width: 40, height: 30 });
+    var size = sizeOf ? sizeOf(node.id) : [40, 30];
+    g.setNode(node.id, { label: node.id.toString(), width: size[0], height: size[1] });
   });
 
   ngraph.forEachLink(function (link) {
@@ -64,6 +71,8 @@ runSuite(function (ngraph) {
 
   // Dagre computes positions only, drawing is up to you. Here we use plain SVG:
   var svg = document.getElementById('mynetwork');
+  // names of nodes with a size are written smaller, to fit a box of a name
+  if (sizeOf) svg.setAttribute('class', 'sized');
   // scale the picture to fit the screen
   svg.setAttribute('viewBox', [-20, -20, g.graph().width + 40, g.graph().height + 40].join(' '));
 
