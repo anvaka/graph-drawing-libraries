@@ -24,12 +24,20 @@ svg {
 <script src="../lib/viz-global.js"></script>
 <script src='../../../performance/runSuite.js'></script>
 <script>
-runSuite(function (ngraph) {
+// With ?sizes=names or ?sizes=degree in the address nodes have a size, and
+// sizeOf(id) gives [width, height] of a node
+runSuite(function (ngraph, sizeOf) {
   var nodes = [];
   var edges = [];
 
   ngraph.forEachNode(function (node) {
-    nodes.push({ name: String(node.id) });
+    if (!sizeOf) {
+      nodes.push({ name: String(node.id) });
+      return;
+    }
+    // Graphviz measures nodes in inches, and its picture has 72 points in an inch
+    var size = sizeOf(node.id);
+    nodes.push({ name: String(node.id), attributes: { width: size[0] / 72, height: size[1] / 72 } });
   });
   ngraph.forEachLink(function (link) {
     edges.push({ tail: String(link.fromId), head: String(link.toId) });
@@ -39,16 +47,23 @@ runSuite(function (ngraph) {
   Viz.instance().then(function (viz) {
     // Without options Graphviz uses its "dot" engine, which draws hierarchies.
     // Other engines are chosen with { engine: 'neato' }, see viz.engines
-    svg = viz.renderSVGElement({ nodes: nodes, edges: edges });
+    var graph = { nodes: nodes, edges: edges };
+    // A node with a size is a box of exactly that size, whatever its name needs
+    if (sizeOf) graph.nodeAttributes = { shape: 'box', fixedsize: true, fontsize: 8 };
+    svg = viz.renderSVGElement(graph);
     document.body.appendChild(svg);
   });
 
   // where the nodes are now: the layout quality measurements ask for it.
-  // Graphviz draws every node as an ellipse with the name in its <title>
+  // Graphviz draws every node as an ellipse with the name in its <title>,
+  // and a node with a size as a polygon of four corners
   return function () {
     return svg && Array.from(svg.querySelectorAll('g.node')).map(function (node) {
+      var name = node.querySelector('title').textContent;
       var ellipse = node.querySelector('ellipse');
-      return [node.querySelector('title').textContent, +ellipse.getAttribute('cx'), +ellipse.getAttribute('cy')];
+      if (ellipse) return [name, +ellipse.getAttribute('cx'), +ellipse.getAttribute('cy')];
+      var corners = node.querySelector('polygon').points;
+      return [name, (corners[0].x + corners[2].x) / 2, (corners[0].y + corners[2].y) / 2];
     });
   };
 });

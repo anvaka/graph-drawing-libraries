@@ -20,25 +20,39 @@
 <script src='../../../performance/runSuite.js'></script>
 <script>
 
-  runSuite(function (ngraph) {
+  // With ?sizes=names or ?sizes=degree in the address nodes have a size, and
+  // sizeOf(id) gives [width, height] of a node
+  runSuite(function (ngraph, sizeOf) {
     var nodes = [], edges = [];
 
     ngraph.forEachNode(function (node) {
-      nodes.push({ data: { id: node.id.toString() }});
+      var data = { id: node.id.toString() };
+      if (sizeOf) {
+        data.width = sizeOf(node.id)[0];
+        data.height = sizeOf(node.id)[1];
+      }
+      nodes.push({ data: data });
     });
 
     ngraph.forEachLink(function (link) {
       edges.push({ data: { source: link.fromId.toString(), target: link.toId.toString() } });
     })
 
+    var style = { 'background-color': '#888' };
+    if (sizeOf) {
+      // The size of a node is a part of its style. The layout reads it from
+      // there and keeps the boxes of the nodes apart (see its nodeOverlap option)
+      style.shape = 'rectangle';
+      style.width = 'data(width)';
+      style.height = 'data(height)';
+    }
+
     var cy = cytoscape({
       container: document.getElementById('mynetwork'),
 
       style: cytoscape.stylesheet()
         .selector('node')
-          .css({
-            'background-color': '#888'
-          }),
+          .css(style),
 
       elements: {
         nodes: nodes,

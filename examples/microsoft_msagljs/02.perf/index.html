@@ -28,11 +28,16 @@
 <script src="../lib/msagl-renderer-webgl.min.js"></script>
 <script src='../../../performance/runSuite.js'></script>
 <script>
-  runSuite(function (ngraph) {
+  // With ?sizes=names or ?sizes=degree in the address nodes have a size, and
+  // sizeOf(id) gives [width, height] of a node
+  runSuite(function (ngraph, sizeOf) {
     var nodes = [];
     var edges = [];
 
+    // ids are strings here, sizes are asked by the id that ngraph has
+    var idOf = new Map();
     ngraph.forEachNode(function (node) {
+      idOf.set(String(node.id), node.id);
       nodes.push({ id: String(node.id) });
     });
     ngraph.forEachLink(function (link) {
@@ -43,9 +48,25 @@
     var graph = msagl.parseJSON({ nodes: nodes, edges: edges });
 
     var renderer = new msagl.Renderer(document.getElementById('graph'));
-    // The layout is computed when the renderer gets the graph. A large graph
-    // is shown like a map: the most important nodes and edges first, the
-    // rest appears as you zoom in.
+    if (sizeOf) {
+      // The renderer makes every node as large as its name needs. A node of
+      // another size gets its geometry from us, as the engine documents it:
+      // a boundary curve for every node, here a rectangle. An edge gets an
+      // arrowhead, as the renderer gives it: the engine then draws layers,
+      // as it does without sizes.
+      var geometry = new msagl.GeomGraph(graph);
+      Array.from(graph.shallowNodes).forEach(function (node) {
+        var size = sizeOf(idOf.get(node.id));
+        new msagl.GeomNode(node).boundaryCurve = msagl.CurveFactory.createRectangle(size[0], size[1], new msagl.Point(0, 0));
+      });
+      Array.from(graph.deepEdges).forEach(function (edge) {
+        new msagl.GeomEdge(edge).targetArrowhead = new msagl.Arrowhead();
+      });
+      msagl.layoutGeomGraph(geometry);
+    }
+    // The layout is computed when the renderer gets the graph, unless the
+    // graph has its geometry already. A large graph is shown like a map: the
+    // most important nodes and edges first, the rest appears as you zoom in.
     renderer.setGraph(graph);
 
     // where the nodes are now: the layout quality measurements ask for it

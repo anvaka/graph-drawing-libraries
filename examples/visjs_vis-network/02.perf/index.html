@@ -20,7 +20,9 @@
 <script src='../lib/vis-network.min.js'></script>
 <script src='../../../performance/runSuite.js'></script>
 <script>
-  runSuite(function (ngraph) {
+  // With ?sizes=names or ?sizes=degree in the address nodes have a size, and
+  // sizeOf(id) gives [width, height] of a node
+  runSuite(function (ngraph, sizeOf) {
     var nodes = [];
     var edges = [];
 
@@ -62,6 +64,31 @@
         shape: 'dot' // 'square', 'dot', 'triangle', 'triangleDown', 'star', etc...
       }
     };
+    if (sizeOf) {
+      // A node with a size is a shape of our own: a box of that size. The
+      // layout learns the size from what the function that draws it returns.
+      options.nodes = {
+        shape: 'custom',
+        ctxRenderer: function (node) {
+          var size = sizeOf(node.id);
+          return {
+            drawNode: function () {
+              node.ctx.fillStyle = '#97c2fc';
+              node.ctx.strokeStyle = '#2b7ce9';
+              node.ctx.fillRect(node.x - size[0] / 2, node.y - size[1] / 2, size[0], size[1]);
+              node.ctx.strokeRect(node.x - size[0] / 2, node.y - size[1] / 2, size[0], size[1]);
+            },
+            nodeDimensions: { width: size[0], height: size[1] }
+          };
+        }
+      };
+      // The physics takes the sizes into account when it is asked to avoid
+      // overlaps, from 0 (not at all) to 1. It sees a node as a circle that
+      // is as wide as the node. With 1 and the physics above nodes that are
+      // close throw each other across the picture and the graph stays
+      // tangled, so this asks for half of it.
+      options.physics.barnesHut.avoidOverlap = 0.5;
+    }
     var network = new vis.Network(container, data, options);
 
     // where the nodes are now: the layout quality measurements ask for it
