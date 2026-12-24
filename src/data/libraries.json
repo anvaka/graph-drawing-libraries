@@ -12,6 +12,7 @@
   { "repo": "GraphAlchemist/Alchemy", "example": "GraphAlchemist_Alchemy", "license": "AGPL-3.0" },
   { "repo": "jacomyal/sigma.js", "example": "jacomyal_sigma.js", "license": "MIT" },
   { "repo": "kieler/elkjs", "example": "kieler_elkjs", "license": "EPL-2.0" },
+  { "repo": "kwitosse/graphspotlight", "example": "kwitosse_graphspotlight", "license": "MIT" },
   { "repo": "mdaines/viz-js", "example": "mdaines_viz-js", "license": "MIT" },
   { "repo": "memgraph/orb", "example": "memgraph_orb", "license": "Apache-2.0" },
   { "repo": "microsoft/msagljs", "example": "microsoft_msagljs", "license": "MIT" },

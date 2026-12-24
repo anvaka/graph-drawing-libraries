@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-24",
   "runs": 3,
   "watchSeconds": 30,
   "graphs": [
@@ -1252,6 +1252,98 @@
           0.2441,
           0.2441,
           0.2441
+        ]
+      }
+    },
+    "kwitosse_graphspotlight": {
+      "grid": {
+        "stress": 0.0177,
+        "crossings": 0,
+        "lengthSpread": 0.077,
+        "neighborsKept": 0.99,
+        "seconds": 4,
+        "settled": true,
+        "ready": 0.4,
+        "improving": false,
+        "stresses": [
+          0.0177,
+          0.0177,
+          0.0177
+        ]
+      },
+      "tree": {
+        "stress": 0.0818,
+        "crossings": 1,
+        "lengthSpread": 0.1853,
+        "neighborsKept": 0.3753,
+        "seconds": 4,
+        "settled": true,
+        "ready": 0.3,
+        "improving": false,
+        "stresses": [
+          0.0818,
+          0.0818,
+          0.0818
+        ]
+      },
+      "miserables": {
+        "stress": 0.1002,
+        "crossings": 813,
+        "lengthSpread": 0.4143,
+        "neighborsKept": 0.459,
+        "seconds": 4,
+        "settled": true,
+        "ready": 0.4,
+        "improving": false,
+        "stresses": [
+          0.1002,
+          0.1002,
+          0.1002
+        ]
+      },
+      "underground": {
+        "stress": 0.0438,
+        "crossings": 18,
+        "lengthSpread": 0.2101,
+        "neighborsKept": 0.7966,
+        "seconds": 4,
+        "settled": true,
+        "ready": 0.3,
+        "improving": false,
+        "stresses": [
+          0.0438,
+          0.0438,
+          0.0438
+        ]
+      },
+      "mesh": {
+        "stress": 0.0251,
+        "crossings": 2371,
+        "lengthSpread": 0.3107,
+        "neighborsKept": 0.6797,
+        "seconds": 4,
+        "settled": true,
+        "ready": 0.5,
+        "improving": false,
+        "stresses": [
+          0.0251,
+          0.0251,
+          0.0251
+        ]
+      },
+      "communities": {
+        "stress": 0.1506,
+        "crossings": 30266,
+        "lengthSpread": 0.5827,
+        "neighborsKept": 0.1446,
+        "seconds": 5,
+        "settled": true,
+        "ready": 0.5,
+        "improving": false,
+        "stresses": [
+          0.1506,
+          0.1506,
+          0.1506
         ]
       }
     },

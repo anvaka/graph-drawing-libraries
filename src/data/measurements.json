@@ -1011,6 +1011,96 @@
       "busy": 0.98
     },
     {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 20x20",
+      "nodes": 400,
+      "links": 760,
+      "outcome": "ok",
+      "longest": 190,
+      "busy": 0.02
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 36x36",
+      "nodes": 1296,
+      "links": 2520,
+      "outcome": "ok",
+      "longest": 410,
+      "busy": 0.05
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 66x66",
+      "nodes": 4356,
+      "links": 8580,
+      "outcome": "ok",
+      "longest": 438,
+      "busy": 0.13
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 121x121",
+      "nodes": 14641,
+      "links": 29040,
+      "outcome": "ok",
+      "longest": 1562,
+      "busy": 0.5
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 220x220",
+      "nodes": 48400,
+      "links": 96360,
+      "outcome": "ok",
+      "longest": 5760,
+      "busy": 0.77
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 268x268",
+      "nodes": 71824,
+      "links": 143112,
+      "outcome": "ok",
+      "longest": 9368,
+      "busy": 0.65
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 328x328",
+      "nodes": 107584,
+      "links": 214512,
+      "outcome": "froze",
+      "longest": 10005,
+      "busy": 1
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 400x400",
+      "nodes": 160000,
+      "links": 319200,
+      "outcome": "froze",
+      "longest": 10004,
+      "busy": 1
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "Barabasi-Albert (20k)",
+      "nodes": 20000,
+      "links": 39997,
+      "outcome": "ok",
+      "longest": 2405,
+      "busy": 0.83
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "Barabasi-Albert (100k)",
+      "nodes": 100000,
+      "links": 199997,
+      "outcome": "froze",
+      "longest": 10005,
+      "busy": 1
+    },
+    {
       "library": "mbostock_d3",
       "graph": "grid 20x20",
       "nodes": 400,

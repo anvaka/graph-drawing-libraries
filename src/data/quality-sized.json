@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-24",
   "runs": 3,
   "watchSeconds": 30,
   "graphs": [
@@ -58,6 +58,7 @@
     "cytoscape_cytoscape.js": "box",
     "jacomyal_sigma.js": "circle",
     "kieler_elkjs": "box",
+    "kwitosse_graphspotlight": "box",
     "mbostock_d3": "circle",
     "mdaines_viz-js": "box",
     "microsoft_msagljs": "box",
@@ -552,6 +553,104 @@
           0.244,
           0.244,
           0.244
+        ]
+      }
+    },
+    "kwitosse_graphspotlight": {
+      "grid": {
+        "overlapping": 0,
+        "zoom": 0.1977,
+        "room": 51.7651,
+        "roomFree": 51.7651,
+        "roomMost": 51.7651,
+        "hidden": 0,
+        "stress": 0.0177,
+        "crossings": 0,
+        "settled": true,
+        "stresses": [
+          0.0177,
+          0.0177,
+          0.0177
+        ]
+      },
+      "tree": {
+        "overlapping": 0,
+        "zoom": 0.2529,
+        "room": 77.1714,
+        "roomFree": 77.1714,
+        "roomMost": 77.1714,
+        "hidden": 0,
+        "stress": 0.0818,
+        "crossings": 1,
+        "settled": true,
+        "stresses": [
+          0.0818,
+          0.0818,
+          0.0818
+        ]
+      },
+      "miserables": {
+        "overlapping": 0,
+        "zoom": 0.771,
+        "room": 15.8841,
+        "roomFree": 15.8841,
+        "roomMost": 15.8841,
+        "hidden": 0.0944,
+        "stress": 0.1014,
+        "crossings": 909,
+        "settled": true,
+        "stresses": [
+          0.1014,
+          0.1014,
+          0.1014
+        ]
+      },
+      "underground": {
+        "overlapping": 0,
+        "zoom": 0.8707,
+        "room": 66.9393,
+        "roomFree": 66.9393,
+        "roomMost": 66.9393,
+        "hidden": 0.0033,
+        "stress": 0.0391,
+        "crossings": 17,
+        "settled": true,
+        "stresses": [
+          0.0391,
+          0.0391,
+          0.0391
+        ]
+      },
+      "mesh": {
+        "overlapping": 0,
+        "zoom": 0.7429,
+        "room": 21.0563,
+        "roomFree": 21.0563,
+        "roomMost": 21.0563,
+        "hidden": 0.0373,
+        "stress": 0.025,
+        "crossings": 2373,
+        "settled": true,
+        "stresses": [
+          0.025,
+          0.025,
+          0.025
+        ]
+      },
+      "communities": {
+        "overlapping": 0,
+        "zoom": 0.7785,
+        "room": 9.4993,
+        "roomFree": 9.4993,
+        "roomMost": 9.4993,
+        "hidden": 0.1407,
+        "stress": 0.1494,
+        "crossings": 30732,
+        "settled": true,
+        "stresses": [
+          0.1494,
+          0.1494,
+          0.1494
         ]
       }
     },
@@ -1295,6 +1394,56 @@
         "hiddenMost": 0.0074,
         "stress": 0.2441,
         "crossings": 54344
+      }
+    },
+    "kwitosse_graphspotlight": {
+      "grid": {
+        "roomFree": 2.2496,
+        "roomMost": 2.1889,
+        "hidden": 0,
+        "hiddenMost": 0,
+        "stress": 0.0177,
+        "crossings": 0
+      },
+      "tree": {
+        "roomFree": 5.1011,
+        "roomMost": 4.9368,
+        "hidden": 0.0125,
+        "hiddenMost": 0.0139,
+        "stress": 0.0818,
+        "crossings": 1
+      },
+      "miserables": {
+        "roomFree": 9.1049,
+        "roomMost": 8.5437,
+        "hidden": 0.1541,
+        "hiddenMost": 0.1662,
+        "stress": 0.1002,
+        "crossings": 813
+      },
+      "underground": {
+        "roomFree": 65.5931,
+        "roomMost": 32.8693,
+        "hidden": 0.0035,
+        "hiddenMost": 0.0085,
+        "stress": 0.0438,
+        "crossings": 18
+      },
+      "mesh": {
+        "roomFree": 12.1219,
+        "roomMost": 9.9797,
+        "hidden": 0.077,
+        "hiddenMost": 0.0983,
+        "stress": 0.0251,
+        "crossings": 2371
+      },
+      "communities": {
+        "roomFree": 8.4188,
+        "roomMost": 6.8254,
+        "hidden": 0.1839,
+        "hiddenMost": 0.2317,
+        "stress": 0.1506,
+        "crossings": 30266
       }
     },
     "mbostock_d3": {

@@ -39,6 +39,7 @@ const SIZED = {
   'cytoscape_cytoscape.js': 'box',
   'jacomyal_sigma.js': 'circle',
   'kieler_elkjs': 'box',
+  'kwitosse_graphspotlight': 'box',
   'mbostock_d3': 'circle',
   'mdaines_viz-js': 'box',
   'microsoft_msagljs': 'box',
