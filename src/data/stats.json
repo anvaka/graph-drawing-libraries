@@ -184,6 +184,20 @@
       "archived": false
     },
     {
+      "repo": "kwitosse/graphspotlight",
+      "name": "kwitosse/graphspotlight",
+      "url": "https://github.com/kwitosse/graphspotlight",
+      "homepage": "https://graphspotlight.dev",
+      "description": "TypeScript library for interactive graph visualization",
+      "stars": 1,
+      "forks": 1,
+      "issues": 46,
+      "created": "2026-11-29T11:20:22Z",
+      "pushed": "2026-12-24T12:53:57Z",
+      "license": "MIT",
+      "archived": false
+    },
+    {
       "repo": "mdaines/viz-js",
       "name": "mdaines/viz-js",
       "url": "https://github.com/mdaines/viz-js",
