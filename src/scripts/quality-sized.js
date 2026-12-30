@@ -8,18 +8,24 @@
  *   npm run quality:sized -- mbostock_d3     # only these example folders
  *   npm run quality:sized -- --table         # only show what was measured before
  *
- * A library draws every graph RUNS times, and the run with the median stress
- * is the one that is kept, as in scripts/quality.js. Sizes are in the units
- * of the layout, so a layout is measured at the scale that the library gave
- * it. How long a library works is not measured here.
+ * Every library also draws the same graphs without sizes, to compare with.
+ * The layouts of scripts/quality.js do not do for that: they are stored in
+ * whole numbers, and the room that nodes need depends on the closest two.
  *
- * The numbers go to data/quality-sized.json, next to the same libraries
- * without sizes: those numbers come from the layouts of scripts/quality.js.
- * The positions of the kept runs go to public/quality/sized/<graph>.json.
+ * A library draws every graph RUNS times. Each number is the median of the
+ * runs on its own: two runs with the same stress may need very different room.
+ * Sizes are in the units of the layout, so a layout is measured at the scale
+ * that the library gave it. How long a library works is not measured here.
+ *
+ * The libraries work with their default distances between linked nodes. Where
+ * the default is short for the boxes, they are packed and cover the links.
+ *
+ * The numbers go to data/quality-sized.json. The positions of the runs with
+ * the median stress go to public/quality/sized/<graph>.json.
  *
  * It needs Chrome. Set CHROME_PATH if it is not in a usual place.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { modelOf, sizesOf } from '../app/nodeSizes.js';
 import { linksHidden, overlapping, roomAt, zoomFor } from '../app/sizedQuality.js';
@@ -46,7 +52,16 @@ const SIZED = {
   'visjs_vis-network': 'circle'
 };
 
-const RUNS = 3;
+// Without sizes these make a node as wide as its name. They would know the
+// sizes of the names after all, so they get the same size for every node.
+const SIZE_BY_NAME = ['mdaines_viz-js', 'microsoft_msagljs'];
+
+// What to know when reading the numbers of a library
+const NOTES = {
+  'cytoscape_cytoscape.js': 'its cose layout takes the width of a node for the height and the height for the width, so wide names overlap'
+};
+
+const RUNS = 5;
 const BROWSERS = Math.min(4, Math.max(2, Math.floor(availableParallelism() / 2)));
 // Boxes that touch do not overlap, whatever the last digit of a position says
 const OWN_SCALE = 1 + 1e-6;
@@ -55,8 +70,6 @@ const MOST = 0.95;
 
 const sizedFile = new URL('../data/quality-sized.json', import.meta.url);
 const layoutsFolder = new URL('../public/quality/sized/', import.meta.url);
-const plainFile = new URL('../data/quality.json', import.meta.url);
-const plainFolder = new URL('../public/quality/', import.meta.url);
 
 const tableOnly = process.argv.includes('--table');
 const requested = process.argv.slice(2).filter(argument => argument !== '--table');
@@ -65,103 +78,130 @@ if (unknown.length) {
   console.error(`No demo passes sizes to: ${unknown.join(', ')}`);
   process.exit(1);
 }
-const measured = tableOnly ? [] : Object.keys(SIZED).filter(example => !requested.length || requested.includes(example));
+const previous = await readJSON(sizedFile, { libraries: {}, withoutSizes: {} });
+if (tableOnly) {
+  if (!previous.graphs) throw new Error('Nothing was measured yet');
+  showTable(previous);
+  process.exit(0);
+}
+const measured = Object.keys(SIZED).filter(example => !requested.length || requested.includes(example));
 
 const started = Date.now();
 for (const graph of GRAPHS) {
   Object.assign(graph, await describe(graph));
   graph.model = modelOf(graph.id);
   graph.sizes = sizesOf(graph.model, graph.ids, graph.simple);
+  // Layouts of the libraries that are not measured this time stay as they
+  // were, which is wrong when the graph is not the same anymore
+  const stored = await readJSON(layoutsFile(graph), null);
+  graph.kept = stored?.layouts || {};
+  const same = !stored || JSON.stringify([stored.nodes, stored.links]) === JSON.stringify([graph.nodes, graph.links.flat()]);
+  if (!same && measured.length < Object.keys(SIZED).length) {
+    throw new Error(`The graph "${graph.id}" has changed since it was measured: measure all libraries again`);
+  }
 }
 
 const results = new Map();
-let done = 0;
-if (measured.length) {
-  const server = await serveWebsite();
-  const jobs = [];
-  for (const graph of GRAPHS) {
-    for (const example of measured) {
-      for (let run = 0; run < RUNS; run++) jobs.push({ graph, example });
+const server = await serveWebsite();
+const jobs = [];
+for (const graph of GRAPHS) {
+  for (const example of measured) {
+    for (const known of [true, false]) {
+      for (let run = 0; run < RUNS; run++) jobs.push({ graph, example, known });
     }
   }
-  const total = jobs.length;
-  await Promise.all(Array.from({ length: BROWSERS }, async () => {
-    for (let job = jobs.shift(); job; job = jobs.shift()) {
-      const address = `${server.address}examples/${job.example}/02.perf/index.html?${job.graph.query}&sizes=${job.graph.model}`;
-      const result = await layoutOf(address, job.graph);
-      const key = `${job.example} ${job.graph.id}`;
-      results.set(key, [...(results.get(key) || []), result]);
-      done++;
-      const outcome = result.positions ? `${percent(overlapping(result.positions, job.graph.sizes, OWN_SCALE))} of the nodes overlap` : result.failed;
-      console.log(`${done}/${total} ${job.example} ${job.graph.id}: ${outcome}`);
-    }
-  }));
-  await server.close();
 }
+const total = jobs.length;
+let done = 0;
+await Promise.all(Array.from({ length: BROWSERS }, async () => {
+  for (let job = jobs.shift(); job; job = jobs.shift()) {
+    const { graph, example, known } = job;
+    const result = await layoutOf(addressOf(graph, example, known), graph);
+    if (result.positions) Object.assign(result.numbers, known ? withSizes(graph, result.positions) : withoutSizes(graph, result.positions));
+    const key = keyOf(graph, example, known);
+    results.set(key, [...(results.get(key) || []), result]);
+    done++;
+    const outcome = result.positions ? `room for all nodes ${result.numbers.roomFree.toFixed(1)}` : result.failed;
+    console.log(`${done}/${total} ${example} ${graph.id} ${known ? 'with' : 'without'} sizes: ${outcome}`);
+  }
+}));
+await server.close();
 
 // Libraries that were not measured this time stay as they were
-const previous = await readJSON(sizedFile, { libraries: {} });
-const plain = await readJSON(plainFile, { libraries: {} });
 const quality = {
-  generated: measured.length ? new Date().toISOString().slice(0, 10) : previous.generated,
+  generated: new Date().toISOString().slice(0, 10),
   runs: RUNS,
   watchSeconds: WATCH_MS / 1000,
   graphs: GRAPHS.map(({ id, short, title, model, nodes, links }) => ({ id, short, title, sizes: model, nodes, links: links.length })),
   // What a node is for the layout of a library: a box or a circle
   shapes: SIZED,
+  notes: NOTES,
   libraries: {},
-  // The same libraries when they know nothing about sizes: their layouts of
-  // scripts/quality.js, zoomed until the nodes have room
+  // The same libraries when they know nothing about sizes: their layouts are
+  // zoomed until the nodes have room
   withoutSizes: {}
 };
 await mkdir(layoutsFolder, { recursive: true });
 for (const graph of GRAPHS) {
-  const file = new URL(`${graph.id}.json`, layoutsFolder);
-  const kept = (await readJSON(file, { layouts: {} })).layouts;
-  const stored = (await readJSON(new URL(`${graph.id}.json`, plainFolder), { layouts: {} })).layouts;
   const layouts = {};
   for (const example of Object.keys(SIZED)) {
-    quality.libraries[example] ||= {};
-    quality.withoutSizes[example] ||= {};
-    if (stored[example]) {
-      quality.withoutSizes[example][graph.id] = withoutSizes(graph, unflatten(stored[example]), plain.libraries[example]?.[graph.id]);
+    for (const [known, group] of [[true, 'libraries'], [false, 'withoutSizes']]) {
+      quality[group][example] ||= {};
+      const before = previous[group][example]?.[graph.id];
+      if (measured.includes(example)) quality[group][example][graph.id] = summary(results.get(keyOf(graph, example, known)));
+      else if (before) quality[group][example][graph.id] = before;
     }
-    if (!measured.includes(example)) {
-      if (previous.libraries[example]?.[graph.id]) quality.libraries[example][graph.id] = previous.libraries[example][graph.id];
-      if (kept[example]) layouts[example] = kept[example];
-      continue;
-    }
-    const runs = results.get(`${example} ${graph.id}`);
-    const median = medianRun(runs);
-    if (!median) {
-      quality.libraries[example][graph.id] = { failed: runs[0].failed };
-      continue;
-    }
-    quality.libraries[example][graph.id] = {
-      ...withSizes(graph, median.positions),
-      stress: round(median.numbers.stress),
-      crossings: median.numbers.crossings,
-      // Whether the drawing had stopped when it was measured
-      settled: median.settled,
-      // The stress of every run: how much the result depends on luck
-      stresses: runs.map(run => (run.positions ? round(run.numbers.stress) : null))
-    };
-    layouts[example] = ownScale(median.positions);
+    const median = measured.includes(example) && medianRun(results.get(keyOf(graph, example, true)));
+    if (median) layouts[example] = ownScale(median.positions);
+    else if (!measured.includes(example) && graph.kept[example]) layouts[example] = graph.kept[example];
   }
-  if (!tableOnly) {
-    const sizes = graph.sizes.flat().map(value => Math.round(value * 100) / 100);
-    await writeFile(file, `${JSON.stringify({ nodes: graph.nodes, links: graph.links.flat(), sizes, layouts })}\n`);
-  }
+  const sizes = graph.sizes.flat().map(value => Math.round(value * 100) / 100);
+  await writeFile(layoutsFile(graph), `${JSON.stringify({ nodes: graph.nodes, links: graph.links.flat(), sizes, layouts })}\n`);
 }
-if (!tableOnly) await writeFile(sizedFile, `${JSON.stringify(quality, null, 2)}\n`);
+await writeFile(sizedFile, `${JSON.stringify(quality, null, 2)}\n`);
 
 showTable(quality);
-if (measured.length) console.log(`\nSaved ${done} runs in ${Math.round((Date.now() - started) / 1000)} seconds`);
+console.log(`\nSaved ${done} runs in ${Math.round((Date.now() - started) / 1000)} seconds`);
 process.exit(0);
+
+function layoutsFile(graph) {
+  return new URL(`${graph.id}.json`, layoutsFolder);
+}
+
+function keyOf(graph, example, known) {
+  return `${example} ${graph.id} ${known}`;
+}
+
+// The page of a demo that lays the graph out, whether its library knows the sizes or not
+function addressOf(graph, example, known) {
+  const model = known ? graph.model : SIZE_BY_NAME.includes(example) ? 'equal' : null;
+  return `${server.address}examples/${example}/02.perf/index.html?${graph.query}${model ? `&sizes=${model}` : ''}`;
+}
+
+/**
+ * What is stored about the runs of a library on a graph: the median of every
+ * number, and the numbers that say how much the result depends on luck for
+ * each of the runs. A number that no zoom can make finite is null.
+ */
+function summary(runs) {
+  const good = runs.filter(run => run.positions);
+  if (!good.length) return { failed: runs[0].failed };
+  const result = {};
+  for (const name of Object.keys(good[0].numbers)) {
+    if (name === 'lengthSpread' || name === 'neighborsKept') continue;
+    const values = good.map(run => run.numbers[name]).sort((a, b) => a - b);
+    result[name] = finite(values[Math.floor((values.length - 1) / 2)]);
+  }
+  // Whether the drawing had stopped in every run when it was measured
+  result.settled = good.every(run => run.settled);
+  result.stresses = runs.map(run => (run.positions ? finite(run.numbers.stress) : null));
+  result.roomsFree = runs.map(run => (run.positions ? finite(run.numbers.roomFree) : null));
+  return result;
+}
 
 /**
  * Numbers of a layout that was made with the sizes, at the scale that the
- * library gave it. A number that no zoom can make finite is null.
+ * library gave it. Infinity is a number that no zoom can make finite.
  */
 function withSizes(graph, positions) {
   const { sizes, simple } = graph;
@@ -171,38 +211,40 @@ function withSizes(graph, positions) {
   const most = Math.max(1, zoomFor(positions, sizes, MOST));
   return {
     // The share of the nodes that overlap another node
-    overlapping: round(overlapping(positions, sizes, OWN_SCALE)),
+    overlapping: overlapping(positions, sizes, OWN_SCALE),
     // The zoom at which no two nodes overlap: above 1 the layout is too tight for its nodes
-    zoom: finite(zoom),
+    zoom,
     // The area of the picture over the area of its nodes: as the library made it...
-    room: round(roomAt(positions, sizes, 1)),
+    room: roomAt(positions, sizes, 1),
     // ...zoomed in until no two nodes overlap...
-    roomFree: finite(roomAt(positions, sizes, free)),
+    roomFree: roomFor(graph, positions, free),
     // ...and until most of the nodes are free
-    roomMost: finite(roomAt(positions, sizes, most)),
+    roomMost: roomFor(graph, positions, most),
     // The share of the length of the links that is behind other nodes, when no two nodes overlap
-    hidden: Number.isFinite(free) ? round(linksHidden(simple, positions, sizes, free)) : null
+    hidden: Number.isFinite(free) ? linksHidden(simple, positions, sizes, free) : Infinity
   };
 }
 
 /**
  * Numbers of a layout that was made without sizes. Its scale says nothing,
- * so it is zoomed until its nodes have room. `numbers` are the stress and the
- * crossings that scripts/quality.js measured before the positions were rounded.
+ * so it is zoomed until its nodes have room.
  */
-function withoutSizes(graph, positions, numbers) {
+function withoutSizes(graph, positions) {
   const { sizes, simple } = graph;
   const zoom = zoomFor(positions, sizes);
   const most = zoomFor(positions, sizes, MOST);
   return {
-    roomFree: finite(roomAt(positions, sizes, zoom)),
-    roomMost: finite(roomAt(positions, sizes, most)),
-    hidden: Number.isFinite(zoom) ? round(linksHidden(simple, positions, sizes, zoom)) : null,
+    roomFree: roomFor(graph, positions, zoom),
+    roomMost: roomFor(graph, positions, most),
+    hidden: Number.isFinite(zoom) ? linksHidden(simple, positions, sizes, zoom) : Infinity,
     // At the zoom where most of the nodes are free
-    hiddenMost: Number.isFinite(most) ? round(linksHidden(simple, positions, sizes, most)) : null,
-    stress: numbers?.stress ?? null,
-    crossings: numbers?.crossings ?? null
+    hiddenMost: Number.isFinite(most) ? linksHidden(simple, positions, sizes, most) : Infinity
   };
+}
+
+// No picture is large enough for two nodes that are on one spot
+function roomFor({ sizes }, positions, zoom) {
+  return Number.isFinite(zoom) ? roomAt(positions, sizes, zoom) : Infinity;
 }
 
 function finite(value) {
@@ -220,25 +262,19 @@ function ownScale(positions) {
   return positions.flatMap(([x, y]) => [Math.round((x - left) * 10) / 10, Math.round((y - top) * 10) / 10]);
 }
 
-function unflatten(flat) {
-  const positions = [];
-  for (let i = 0; i + 1 < flat.length; i += 2) positions.push([flat[i], flat[i + 1]]);
-  return positions;
-}
-
 function percent(share) {
   return `${Math.round(share * 100)}%`;
 }
 
 // Every graph with its libraries: with sizes on the left, without on the right
-function showTable({ graphs, libraries, withoutSizes: without, shapes }) {
+function showTable({ graphs, libraries, withoutSizes: without, shapes, notes = {} }) {
   const number = (value, digits = 1) => (value == null ? '∞' : value.toFixed(digits)).padStart(7);
   const share = value => (value == null ? '—' : percent(value)).padStart(7);
   const error = stress => (stress == null ? '—' : percent(Math.sqrt(stress))).padStart(7);
   const count = value => String(value ?? '—').padStart(7);
   for (const graph of graphs) {
     console.log(`\n== ${graph.title}, ${graph.sizes} (${graph.nodes} nodes, ${graph.links} links)`);
-    console.log(`${''.padEnd(30)}| with sizes ${''.padEnd(45)}| without sizes`);
+    console.log(`${''.padEnd(30)}| with sizes ${''.padEnd(52)}| without sizes`);
     console.log(`${'library'.padEnd(23)} shape | overlap    zoom    room    free    most  hidden   error   cross |    free    most  hidden   error   cross`);
     for (const example of Object.keys(shapes)) {
       const row = libraries[example]?.[graph.id];
@@ -246,12 +282,13 @@ function showTable({ graphs, libraries, withoutSizes: without, shapes }) {
       const sized = !row ? ' not measured'.padEnd(64)
         : row.failed ? ` ${row.failed}`.padEnd(64)
         : `${share(row.overlapping)} ${number(row.zoom, 2)} ${number(row.room)} ${number(row.roomFree)} ${number(row.roomMost)} ${share(row.hidden)} ${error(row.stress)} ${count(row.crossings)}${row.settled ? ' ' : '*'}`;
-      const plainNumbers = other ? `${number(other.roomFree)} ${number(other.roomMost)} ${share(other.hidden)} ${error(other.stress)} ${count(other.crossings)}` : ' no layout';
+      const plainNumbers = !other ? ' no layout' : other.failed ? ` ${other.failed}` : `${number(other.roomFree)} ${number(other.roomMost)} ${share(other.hidden)} ${error(other.stress)} ${count(other.crossings)}`;
       console.log(`${example.padEnd(23)} ${shapes[example].padEnd(6)}|${sized}|${plainNumbers}`);
     }
   }
   console.log('\noverlap: nodes that overlap another node at the scale of the library. zoom: what takes all nodes apart.');
   console.log('room: the picture over the area of its nodes, as it is; free: when no two nodes overlap; most: when 95% of the nodes are free.');
   console.log('hidden: the length of links behind other nodes, when no two nodes overlap. error: the square root of the stress.');
-  console.log('*: the drawing was still moving when the time was up.');
+  console.log('*: the drawing was still moving in one of the runs when the time was up.');
+  for (const [example, note] of Object.entries(notes)) console.log(`${example}: ${note}.`);
 }

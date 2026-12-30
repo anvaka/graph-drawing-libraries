@@ -76,6 +76,13 @@ test('hidden links: the share of what shows between the two ends of a link', () 
   close(linksHidden({ nodes: 4, links: [[0, 3]] }, twice, twice.map(() => [4, 4]), 1), 5 / 16);
 });
 
+test('a wide box hides more of a link along it than of a link across it', () => {
+  const positions = [[0, 0], [20, 0], [10, 10], [10, -10], [10, 0]];
+  const sizes = [[2, 2], [2, 2], [2, 2], [2, 2], [8, 2]];
+  close(linksHidden({ nodes: 5, links: [[0, 1]] }, positions, sizes, 1), 8 / 18);
+  close(linksHidden({ nodes: 5, links: [[2, 3]] }, positions, sizes, 1), 2 / 18);
+});
+
 test('the angle of a crossing: a right one, a sharp one, none', () => {
   const two = { nodes: 4, links: [[0, 1], [2, 3]] };
   close(crossingAngle(two, [[0, 0], [10, 10], [0, 10], [10, 0]]), 90);

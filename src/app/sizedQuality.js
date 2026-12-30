@@ -11,6 +11,9 @@
  * at which the nodes have room, and how large the picture is at that zoom is
  * the first of them.
  *
+ * Links are straight lines from node to node here. A library that routes its
+ * links around the nodes hides less of them than `linksHidden` says.
+ *
  * The graph is as in layoutQuality.js: `{ nodes: n, links: [[a, b], ...] }`.
  */
 

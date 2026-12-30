@@ -44,6 +44,12 @@ const measured = libraries.map(library => library.example).filter(example => !re
 const started = Date.now();
 for (const graph of GRAPHS) Object.assign(graph, await describe(graph));
 
+// Libraries that are not measured this time stay as they were. A file that
+// cannot be read stops the script here, before the long part.
+const previous = await readJSON(qualityFile, { libraries: {} });
+const stored = new Map();
+for (const { id } of GRAPHS) stored.set(id, await readJSON(new URL(`${id}.json`, layoutsFolder), { layouts: {} }));
+
 const server = await serveWebsite();
 const jobs = [];
 for (const graph of GRAPHS) {
@@ -66,8 +72,6 @@ await Promise.all(Array.from({ length: BROWSERS }, async () => {
 }));
 await server.close();
 
-// Libraries that were not measured this time stay as they were
-const previous = await readJSON(qualityFile, { libraries: {} });
 const quality = {
   generated: new Date().toISOString().slice(0, 10),
   runs: RUNS,
@@ -80,7 +84,7 @@ const quality = {
 await mkdir(layoutsFolder, { recursive: true });
 for (const graph of GRAPHS) {
   const file = new URL(`${graph.id}.json`, layoutsFolder);
-  const before = await readJSON(file, { layouts: {} });
+  const before = stored.get(graph.id);
   const kept = before.layouts;
   const layouts = {};
   for (const { example } of libraries) {

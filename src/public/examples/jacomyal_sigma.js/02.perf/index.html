@@ -37,12 +37,12 @@ runSuite(function (ngraph, sizeOf) {
     graph.mergeEdge(link.fromId, link.toId);
   });
 
-  var renderer = new Sigma(graph, document.getElementById('mynetwork'), sizeOf ? {
-    // sizes that the layout works with are in the units of the graph coordinates
-    itemSizesReference: 'positions',
-    zoomToSizeRatioFunction: function (ratio) { return ratio; }
-  } : {
-    settings: {
+  var renderer = new Sigma(graph, document.getElementById('mynetwork'), {
+    settings: sizeOf ? {
+      // sizes that the layout works with are in the units of the graph coordinates
+      itemSizesReference: 'positions',
+      zoomToSizeRatioFunction: function (ratio) { return ratio; }
+    } : {
       // node sizes are in pixels, not in the units of the graph coordinates
       itemSizesReference: 'screen'
     }
@@ -50,8 +50,13 @@ runSuite(function (ngraph, sizeOf) {
 
   var forceAtlas2 = graphologyLibrary.layoutForceAtlas2;
   var settings = forceAtlas2.inferSettings(graph);
-  // ForceAtlas2 keeps the circles of the nodes apart when it is asked to
-  if (sizeOf) settings.adjustSizes = true;
+  if (sizeOf) {
+    // ForceAtlas2 keeps the circles of the nodes apart when it is asked to.
+    // Its authors advise to ask only after the graph has untangled: circles
+    // that cannot pass each other keep the tangle that they start with.
+    forceAtlas2.assign(graph, { iterations: 1000, settings: settings });
+    settings.adjustSizes = true;
+  }
   var layout = new graphologyLibrary.FA2Layout(graph, {
     settings: settings
   });

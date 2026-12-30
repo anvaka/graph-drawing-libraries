@@ -31,12 +31,14 @@ const ATTEMPTS = 3;
  * One run of a library on a graph: `address` is the page of its demo with
  * the graph in the query, `graph` is what describe() of qualityGraphs.js
  * gives. Resolves with `{positions, numbers, seconds, settled, ready,
- * improving}`, or with `{failed}` when the library made no layout.
+ * improving}`, or with `{failed}` when the library made no layout. Throws when
+ * Chrome does not start: that says nothing about the library.
  */
 export async function layoutOf(address, graph) {
   // A Chrome that does not start or loses its page is tried again
   for (let attempt = 1; ; attempt++) {
     const result = await oneLayoutOf(address, graph);
+    if (result.noBrowser && attempt === ATTEMPTS) throw new Error(`Chrome does not start: ${result.failed}`);
     if (!result.broken || attempt === ATTEMPTS) return result;
   }
 }
@@ -74,10 +76,11 @@ async function oneLayoutOf(address, graph) {
       last = positions;
       errors.push([answer.seconds, Math.sqrt(stress(graph.simple, unitSize(positions)))]);
       samples.push({ at: Date.now(), positions });
-      // Compare with what it was a second ago
-      const before = samples.find(sample => Date.now() - sample.at <= 1000 + POLL_MS / 2);
+      // Compare with what it was a second ago, or longer when the page is slow to answer
+      const now = samples.at(-1).at;
+      const before = samples.findLast(sample => now - sample.at >= 1000 - POLL_MS / 2);
+      if (!before) continue;
       while (samples[0] !== before) samples.shift();
-      if (samples.at(-1).at - before.at < 1000 - POLL_MS / 2) continue;
       still = moved(before.positions, positions) < STILL ? still + 1 : 0;
       if (still >= STILL_SECONDS * 1000 / POLL_MS) break;
     }
@@ -90,7 +93,7 @@ async function oneLayoutOf(address, graph) {
       ...overTime(errors)
     };
   } catch (error) {
-    return { failed: error.message.split('\n')[0].slice(0, 120), broken: true };
+    return { failed: error.message.split('\n')[0].slice(0, 120), broken: true, noBrowser: !browser };
   } finally {
     // A Chrome with a busy page may not close when it is asked to
     await Promise.race([browser?.close(), sleep(5000)]).catch(() => {});

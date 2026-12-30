@@ -47,6 +47,6 @@ test('a demo gets the same sizes: loops and repeated links do not count', () => 
 });
 
 test('an unknown model is an error that names the models', () => {
-  assert.throws(() => sizesOf('circles', [], { nodes: 0, links: [] }), /Unknown sizes "circles", there are: names, degree/);
+  assert.throws(() => sizesOf('circles', [], { nodes: 0, links: [] }), /Unknown sizes "circles", there are: names, degree, equal/);
   assert.throws(() => sizeOfNodes('toString', createGraph()), /Unknown sizes/);
 });

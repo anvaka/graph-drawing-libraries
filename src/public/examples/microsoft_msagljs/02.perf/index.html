@@ -62,6 +62,12 @@
       Array.from(graph.deepEdges).forEach(function (edge) {
         new msagl.GeomEdge(edge).targetArrowhead = new msagl.Arrowhead();
       });
+      // The engine lays a large graph out with forces instead. The renderer then
+      // asks for a fast way to route the edges, and so do we.
+      if (graph.shallowNodeCount > 2000 || graph.deepEdgesCount > 4000) {
+        geometry.layoutSettings = new msagl.FastIncrementalLayoutSettings();
+        geometry.layoutSettings.edgeRoutingSettings.EdgeRoutingMode = msagl.EdgeRoutingMode.Sleeve;
+      }
       msagl.layoutGeomGraph(geometry);
     }
     // The layout is computed when the renderer gets the graph, unless the
