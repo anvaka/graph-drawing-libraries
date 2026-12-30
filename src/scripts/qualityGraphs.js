@@ -110,10 +110,18 @@ export function round(value) {
   return Math.round(value * 10000) / 10000;
 }
 
+/** What is in the file, or `otherwise` when there is no such file. Throws when it is not JSON */
 export async function readJSON(file, otherwise) {
+  let text;
   try {
-    return JSON.parse(await readFile(file, 'utf8'));
-  } catch {
-    return otherwise;
+    text = await readFile(file, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return otherwise;
+    throw error;
+  }
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`${file.pathname} is not JSON: ${error.message}`);
   }
 }

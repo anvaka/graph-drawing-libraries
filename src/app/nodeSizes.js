@@ -4,19 +4,22 @@
  * position of the node, in the units of the layout. A library that takes
  * sizes gets them from its demo, see runSuite.js.
  *
- * There are two models:
+ * There are three models:
  *
- *   names  - the box that the name of the node needs, as a label would: a
+ *   names  - the box that the id of the node needs, as a label would: a
  *            line of text of 20 with 6.5 for every character and 12 around;
  *   degree - a square that grows with the number of neighbors of the node:
- *            its area is 144 for every neighbor.
+ *            its area is 144 for every neighbor;
+ *   equal  - a square of 20 for every node. This is for libraries that make a
+ *            node as wide as its name on their own: it hides the names from them.
  */
 export const MODELS = {
   names: id => [6.5 * String(id).length + 12, 20],
   degree: (id, degree) => {
     const side = 12 * Math.sqrt(Math.max(1, degree));
     return [side, side];
-  }
+  },
+  equal: () => [20, 20]
 };
 
 /** The model that a graph of the quality page is measured with: names where the nodes have them */

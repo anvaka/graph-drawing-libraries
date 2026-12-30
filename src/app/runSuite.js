@@ -8,7 +8,7 @@
  * Inside of the performance page it can also wait for the visitor to agree,
  * when the library is likely to freeze the tab on the graph, see guard.js
  *
- * With `sizes=names` or `sizes=degree` in the query the nodes have a size
+ * With `sizes=names`, `sizes=degree` or `sizes=equal` in the query the nodes have a size
  * (see nodeSizes.js). The callback then gets a second argument, a function
  * that gives `[width, height]` of a node by its id, and a demo of a library
  * that takes sizes passes them on. Without `sizes` there is no second
@@ -35,8 +35,11 @@ export default function runSuite(graphReadyCallback) {
     const links = graph.getLinksCount();
     // Guardrails need the toolbar to ask the visitor: a demo page opened on
     // its own starts right away
-    const library = insideRunner() ? libraryOfThisPage() : null;
-    const ask = library ? whyAsk(library, nodes, links, limits.libraries[library]?.froze) : null;
+    const example = insideRunner() ? libraryOfThisPage() : null;
+    // With sizes a library does other work: a freeze then says nothing about
+    // the same library without them
+    const library = example && sizeOf ? `${example} with sizes` : example;
+    const ask = library ? whyAsk(library, nodes, links, limits.libraries[example]?.froze) : null;
 
     tellRunner({ name, about, credit, nodes, links, ask });
     if (ask) await runnerAgrees();
@@ -60,7 +63,8 @@ export default function runSuite(graphReadyCallback) {
     const note = document.createElement('p');
     note.textContent = message;
     note.style.cssText = 'position: relative; margin: 24px; font: 16px/1.5 system-ui, sans-serif;';
-    document.body.append(note);
+    // The container of a demo may fill the page: a note after it is out of sight
+    document.body.prepend(note);
   }
 }
 

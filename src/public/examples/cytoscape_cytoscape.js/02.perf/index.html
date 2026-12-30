@@ -40,8 +40,11 @@
 
     var style = { 'background-color': '#888' };
     if (sizeOf) {
-      // The size of a node is a part of its style. The layout reads it from
-      // there and keeps the boxes of the nodes apart (see its nodeOverlap option)
+      // The size of a node is a part of its style, and the layout reads it from
+      // there. It pushes nodes that overlap apart (see its nodeOverlap option),
+      // which does not take all of them apart. The "cose" layout of Cytoscape.js
+      // also takes the width of a node for its height and the height for its
+      // width, so wide names overlap more than squares do.
       style.shape = 'rectangle';
       style.width = 'data(width)';
       style.height = 'data(height)';

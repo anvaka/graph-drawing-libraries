@@ -28,7 +28,9 @@
 
     // copy ngraph to vis-network format
     ngraph.forEachNode(function (node) {
-      nodes.push({ id: node.id });
+      // The physics sees a node as a circle, and `size` is its radius: the
+      // circle of a box is as wide as the box
+      nodes.push(sizeOf ? { id: node.id, size: sizeOf(node.id)[0] / 2 } : { id: node.id });
     });
 
     ngraph.forEachLink(function (link) {
@@ -66,7 +68,7 @@
     };
     if (sizeOf) {
       // A node with a size is a shape of our own: a box of that size. The
-      // layout learns the size from what the function that draws it returns.
+      // physics does not read `nodeDimensions`, it has the size from the node.
       options.nodes = {
         shape: 'custom',
         ctxRenderer: function (node) {
@@ -83,17 +85,18 @@
         }
       };
       // The physics takes the sizes into account when it is asked to avoid
-      // overlaps, from 0 (not at all) to 1. It sees a node as a circle that
-      // is as wide as the node. With 1 and the physics above nodes that are
+      // overlaps, from 0 (not at all) to 1. With 1 and the physics above nodes that are
       // close throw each other across the picture and the graph stays
       // tangled, so this asks for half of it.
       options.physics.barnesHut.avoidOverlap = 0.5;
     }
     var network = new vis.Network(container, data, options);
 
-    // where the nodes are now: the layout quality measurements ask for it
+    // where the nodes are now: the layout quality measurements ask for it.
+    // network.getPositions() rounds to whole numbers, and two nodes that are
+    // close may get one position, so this reads the nodes themselves
     return function () {
-      var at = network.getPositions();
+      var at = network.body.nodes;
       return nodes.map(function (node) { return [node.id, at[node.id].x, at[node.id].y]; });
     };
   });

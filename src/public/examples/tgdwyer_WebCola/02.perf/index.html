@@ -64,22 +64,22 @@ runSuite(function (ngraph, sizeOf) {
     .links(links)
     .on('tick', draw);
 
+  // The layout calls this to run to its end. Its own version does so right
+  // away, this one makes a step in every frame, so that we can show all of them
+  layout.kick = function () {
+    requestAnimationFrame(function step() {
+      if (!layout.tick()) requestAnimationFrame(step);
+    });
+  };
   if (sizeOf) {
-    // Nodes with a size are not allowed to overlap. The documentation of
-    // WebCola starts such a layout with 10 steps without constraints, 15 with
-    // the constraints of the user (there are none here) and 20 with all of
-    // them, so that the graph can untangle before the nodes get in each
-    // other's way
-    layout.avoidOverlaps(true).start(10, 15, 20, 0, false);
-  } else {
-    // the last argument asks the layout not to run to the end right away...
-    layout.start(0, 0, 0, 0, false);
+    // Nodes with a size are not allowed to overlap. Nodes that cannot pass each
+    // other keep the tangle that they start with, so the graph is laid out
+    // without this constraint first, and once more with it.
+    layout.on('end', function () {
+      if (!layout.avoidOverlaps()) layout.avoidOverlaps(true).start();
+    });
   }
-
-  // ...so that we can show every step of it
-  requestAnimationFrame(function step() {
-    if (!layout.tick()) requestAnimationFrame(step);
-  });
+  layout.start();
 
   function draw() {
     // by now the layout has replaced indices in links with the nodes
