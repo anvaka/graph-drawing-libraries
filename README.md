@@ -21,6 +21,7 @@ The same 10×10 grid, 10 seconds after each library started to draw it. Click a 
 <a href="https://anvaka.github.io/graph-drawing-libraries/performance/?lib=GraphAlchemist_Alchemy&amp;graph=grid&amp;n=10&amp;m=10"><img src="screenshots/GraphAlchemist_Alchemy.png" width="200" alt="GraphAlchemist/Alchemy" title="GraphAlchemist/Alchemy: run the demo"></a>
 <a href="https://anvaka.github.io/graph-drawing-libraries/performance/?lib=jacomyal_sigma.js&amp;graph=grid&amp;n=10&amp;m=10"><img src="screenshots/jacomyal_sigma.js.png" width="200" alt="jacomyal/sigma.js" title="jacomyal/sigma.js: run the demo"></a>
 <a href="https://anvaka.github.io/graph-drawing-libraries/performance/?lib=kieler_elkjs&amp;graph=grid&amp;n=10&amp;m=10"><img src="screenshots/kieler_elkjs.png" width="200" alt="kieler/elkjs" title="kieler/elkjs: run the demo"></a>
+<a href="https://anvaka.github.io/graph-drawing-libraries/performance/?lib=kwitosse_graphspotlight&amp;graph=grid&amp;n=10&amp;m=10"><img src="screenshots/kwitosse_graphspotlight.png" width="200" alt="kwitosse/graphspotlight" title="kwitosse/graphspotlight: run the demo"></a>
 <a href="https://anvaka.github.io/graph-drawing-libraries/performance/?lib=mdaines_viz-js&amp;graph=grid&amp;n=10&amp;m=10"><img src="screenshots/mdaines_viz-js.png" width="200" alt="mdaines/viz-js" title="mdaines/viz-js: run the demo"></a>
 <a href="https://anvaka.github.io/graph-drawing-libraries/performance/?lib=memgraph_orb&amp;graph=grid&amp;n=10&amp;m=10"><img src="screenshots/memgraph_orb.png" width="200" alt="memgraph/orb" title="memgraph/orb: run the demo"></a>
 <a href="https://anvaka.github.io/graph-drawing-libraries/performance/?lib=microsoft_msagljs&amp;graph=grid&amp;n=10&amp;m=10"><img src="screenshots/microsoft_msagljs.png" width="200" alt="microsoft/msagljs" title="microsoft/msagljs: run the demo"></a>
@@ -46,6 +47,7 @@ The same 10×10 grid, 10 seconds after each library started to draw it. Click a 
 * [GraphAlchemist/Alchemy](https://github.com/GraphAlchemist/Alchemy) - a graph drawing application built in d3.
 * [jacomyal/sigma.js](https://github.com/jacomyal/sigma.js) - A JavaScript library aimed at visualizing graphs of thousands of nodes and edges
 * [kieler/elkjs](https://github.com/kieler/elkjs) - ELK's layout algorithms for JavaScript
+* [kwitosse/graphspotlight](https://github.com/kwitosse/graphspotlight) - TypeScript library for drawing and exploring node-link graphs
 * [mdaines/viz-js](https://github.com/mdaines/viz-js) - Graphviz in your browser
 * [memgraph/orb](https://github.com/memgraph/orb) - Graph visualization library
 * [microsoft/msagljs](https://github.com/microsoft/msagljs) - A JavaScript graph layout engine: port of MSAGL

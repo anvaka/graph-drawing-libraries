@@ -1011,6 +1011,78 @@
       "busy": 0.98
     },
     {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 20x20",
+      "nodes": 400,
+      "links": 760,
+      "outcome": "ok",
+      "longest": 231,
+      "busy": 0.04
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 36x36",
+      "nodes": 1296,
+      "links": 2520,
+      "outcome": "ok",
+      "longest": 142,
+      "busy": 0.03
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 66x66",
+      "nodes": 4356,
+      "links": 8580,
+      "outcome": "ok",
+      "longest": 247,
+      "busy": 0.06
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 121x121",
+      "nodes": 14641,
+      "links": 29040,
+      "outcome": "ok",
+      "longest": 755,
+      "busy": 0.17
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 220x220",
+      "nodes": 48400,
+      "links": 96360,
+      "outcome": "ok",
+      "longest": 2570,
+      "busy": 0.26
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "grid 400x400",
+      "nodes": 160000,
+      "links": 319200,
+      "outcome": "ok",
+      "longest": 2084,
+      "busy": 0.27
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "Barabasi-Albert (20k)",
+      "nodes": 20000,
+      "links": 39997,
+      "outcome": "ok",
+      "longest": 2466,
+      "busy": 0.24
+    },
+    {
+      "library": "kwitosse_graphspotlight",
+      "graph": "Barabasi-Albert (100k)",
+      "nodes": 100000,
+      "links": 199997,
+      "outcome": "ok",
+      "longest": 1290,
+      "busy": 0.18
+    },
+    {
       "library": "mbostock_d3",
       "graph": "grid 20x20",
       "nodes": 400,
