@@ -1016,8 +1016,8 @@
       "nodes": 400,
       "links": 760,
       "outcome": "ok",
-      "longest": 190,
-      "busy": 0.02
+      "longest": 231,
+      "busy": 0.04
     },
     {
       "library": "kwitosse_graphspotlight",
@@ -1025,8 +1025,8 @@
       "nodes": 1296,
       "links": 2520,
       "outcome": "ok",
-      "longest": 410,
-      "busy": 0.05
+      "longest": 142,
+      "busy": 0.03
     },
     {
       "library": "kwitosse_graphspotlight",
@@ -1034,8 +1034,8 @@
       "nodes": 4356,
       "links": 8580,
       "outcome": "ok",
-      "longest": 438,
-      "busy": 0.13
+      "longest": 247,
+      "busy": 0.06
     },
     {
       "library": "kwitosse_graphspotlight",
@@ -1043,8 +1043,8 @@
       "nodes": 14641,
       "links": 29040,
       "outcome": "ok",
-      "longest": 1562,
-      "busy": 0.5
+      "longest": 755,
+      "busy": 0.17
     },
     {
       "library": "kwitosse_graphspotlight",
@@ -1052,35 +1052,17 @@
       "nodes": 48400,
       "links": 96360,
       "outcome": "ok",
-      "longest": 5760,
-      "busy": 0.77
-    },
-    {
-      "library": "kwitosse_graphspotlight",
-      "graph": "grid 268x268",
-      "nodes": 71824,
-      "links": 143112,
-      "outcome": "ok",
-      "longest": 9368,
-      "busy": 0.65
-    },
-    {
-      "library": "kwitosse_graphspotlight",
-      "graph": "grid 328x328",
-      "nodes": 107584,
-      "links": 214512,
-      "outcome": "froze",
-      "longest": 10005,
-      "busy": 1
+      "longest": 2570,
+      "busy": 0.26
     },
     {
       "library": "kwitosse_graphspotlight",
       "graph": "grid 400x400",
       "nodes": 160000,
       "links": 319200,
-      "outcome": "froze",
-      "longest": 10004,
-      "busy": 1
+      "outcome": "ok",
+      "longest": 2084,
+      "busy": 0.27
     },
     {
       "library": "kwitosse_graphspotlight",
@@ -1088,17 +1070,17 @@
       "nodes": 20000,
       "links": 39997,
       "outcome": "ok",
-      "longest": 2405,
-      "busy": 0.83
+      "longest": 2466,
+      "busy": 0.24
     },
     {
       "library": "kwitosse_graphspotlight",
       "graph": "Barabasi-Albert (100k)",
       "nodes": 100000,
       "links": 199997,
-      "outcome": "froze",
-      "longest": 10005,
-      "busy": 1
+      "outcome": "ok",
+      "longest": 1290,
+      "busy": 0.18
     },
     {
       "library": "mbostock_d3",

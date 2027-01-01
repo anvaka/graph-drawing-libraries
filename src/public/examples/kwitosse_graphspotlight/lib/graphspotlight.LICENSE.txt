@@ -22,7 +22,7 @@ THE SOFTWARE.
 
 ------------------------------------------------------------
 
-graphspotlight 0.1.0-alpha.3
+graphspotlight 0.1.0-alpha.10
 
 MIT License
 
